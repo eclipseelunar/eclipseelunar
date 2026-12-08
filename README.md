@@ -1,8 +1,8 @@
 <img src="assets/capa.svg" width="100%" alt="Richard Carlo Missi, Legatus Datorum: Análise de Dados, Engenharia de Dados e BI" />
 
-<p align="center"><i>Roma não foi feita em um dia. Um bom pipeline de dados também não.</i></p>
+<img src="assets/diario.svg" width="100%" alt="Diário de campanha: legião UNIFESP, classe Analista de Dados e BI, arsenal Python, SQL e Power BI, próxima missão estágio em Dados" />
 
-<img src="assets/ficha.svg" width="100%" alt="Ficha do legionário: Analista de Dados e BI, nível VIII (semestre 8 de 12), equipamento Python, SQL, Power BI, Git e Scrum" />
+<img src="assets/ficha.svg" width="100%" alt="Ficha do legionário com estatísticas ao vivo do GitHub" />
 
 ## ⚔️ Campanhas
 
@@ -12,20 +12,15 @@
 
 <sub>Clique numa campanha para abrir o repositório.</sub>
 
+## 🐉 O Draco devora o calendário
+
+<sub>O <i>draco</i> era o estandarte em forma de dragão das legiões romanas. Aqui ele percorre minhas contribuições do último ano.</sub>
+
+<img src="assets/draco.svg" width="100%" alt="Animação: o draco percorre o calendário de contribuições do GitHub" />
+
 ## 🏅 Condecorações
 
 <img src="assets/conquistas.svg" width="100%" alt="Condecorações: 1 milhão de sorteios testados, 0 avisos no lint, 3 fontes públicas unidas, áudio a -14 LUFS, 5 testes passando" />
-
-## 🛡️ Arsenal
-
-<p align="center">
-  <img src="https://skillicons.dev/icons?i=python,cpp,java,lua,git,github,docker,linux,bash,blender&theme=dark&perline=10" alt="Python, C++, Java, Luau, Git, GitHub, Docker, Linux, Bash, Blender" />
-</p>
-
-<p align="center">
-  <b>Dados:</b> SQL · NoSQL · modelagem de dados · pandas · NumPy · Power BI · Excel Avançado<br />
-  <b>Disciplina:</b> pytest · lint (StyLua, selene) · validação estatística · Scrum · Kanban
-</p>
 
 ## 🏛️ Academia
 
@@ -37,9 +32,10 @@
 ## 📜 Mensageiro
 
 <p align="center">
-  <a href="https://www.linkedin.com/in/richard-carlo-missi"><img src="https://img.shields.io/badge/Enviar_mensagem_no-LinkedIn-9b1c1c?style=for-the-badge&logo=linkedin&logoColor=f5d36b&labelColor=1a100b" alt="LinkedIn" /></a>
+  <a href="https://www.linkedin.com/in/richard-carlo-missi"><img src="assets/mensageiro.svg" width="420" alt="Enviar mensagem no LinkedIn" /></a>
 </p>
 
 ---
 
-<p align="center"><sub><i>Computer Science student at UNIFESP (Brazil) · Data Analysis, Data Engineering &amp; BI.</i><br />Projetos feitos com o Claude Code como apoio na escrita e na revisão do código.</sub></p>
+<p align="center"><sub>⚙️ Este perfil é um pipeline de dados: todo dia o <a href="scripts/gerar.py">scripts/gerar.py</a> consulta a API do GitHub pelo <a href=".github/workflows/perfil.yml">GitHub Actions</a> e redesenha as imagens com os números do dia.<br />
+<i>Computer Science student at UNIFESP (Brazil) · Data Analysis, Data Engineering &amp; BI.</i> · Feito com o Claude Code como apoio na escrita e na revisão do código.</sub></p>

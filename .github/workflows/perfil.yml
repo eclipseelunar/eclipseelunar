@@ -1,0 +1,47 @@
+name: Atualizar perfil
+
+# Todo dia redesenha as imagens do perfil com dados ao vivo do GitHub
+# (contribuições, repositórios, linguagens, commits por projeto) e o Draco.
+on:
+  schedule:
+    - cron: "0 9 * * *"   # 06:00 em Brasília
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["scripts/**", ".github/workflows/**"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: perfil
+  cancel-in-progress: true
+
+jobs:
+  gerar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Gerar SVGs com dados ao vivo
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python scripts/gerar.py assets
+
+      - name: Gerar o Draco (calendário de contribuições)
+        uses: Platane/snk@v3
+        with:
+          github_user_name: ${{ github.repository_owner }}
+          outputs: |
+            assets/draco.svg?color_snake=#f5d36b&color_dots=#2a1a10,#5a1f0e,#8b2a1a,#c0761e,#f5d36b
+
+      - name: Salvar as imagens
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets
+          git diff --cached --quiet || { git commit -m "Atualiza os dados do perfil"; git push; }

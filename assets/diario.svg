@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="854" height="260" viewBox="0 0 854 260" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" role="img" aria-label="Diário de campanha: legião UNIFESP, classe Analista de Dados e BI, 13 contribuições no último ano, próxima missão estágio em Dados">
+<title>Diário de campanha</title>
+<style>@keyframes d0 { 0%, 3.33% { width: 0; animation-timing-function: steps(46, end); } 11.96%, 94% { width: 394px; } 100% { width: 0; } }
+@keyframes d1 { 0%, 13.83% { width: 0; animation-timing-function: steps(44, end); } 22.08%, 94% { width: 377px; } 100% { width: 0; } }
+@keyframes d2 { 0%, 23.96% { width: 0; animation-timing-function: steps(50, end); } 33.33%, 94% { width: 428px; } 100% { width: 0; } }
+@keyframes d3 { 0%, 35.21% { width: 0; animation-timing-function: steps(56, end); } 45.71%, 94% { width: 478px; } 100% { width: 0; } }
+@keyframes d4 { 0%, 47.58% { width: 0; animation-timing-function: steps(36, end); } 54.33%, 94% { width: 309px; } 100% { width: 0; } }
+@keyframes d5 { 0%, 56.21% { width: 0; animation-timing-function: steps(33, end); } 62.40%, 94% { width: 284px; } 100% { width: 0; } }
+@keyframes fim { 0%, 62.60% { opacity: 0; } 63.02%, 94% { opacity: 1; } 100% { opacity: 0; } }
+.cur { animation: pisca 1s steps(1) infinite; }
+@keyframes pisca { 50% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; } clipPath rect { width: 900px; } }</style>
+<rect x="1" y="1" width="852" height="258" rx="12" fill="#120a07" stroke="#b8860b" stroke-opacity=".7"/>
+<path d="M1 36 V13 Q1 1 13 1 H841 Q853 1 853 13 V36Z" fill="#22140d"/>
+<line x1="1" x2="853" y1="36" y2="36" stroke="#b8860b" stroke-opacity=".5"/>
+<circle cx="22" cy="18" r="5" fill="#9b1c1c"/><circle cx="40" cy="18" r="5" fill="#b8860b"/><circle cx="58" cy="18" r="5" fill="#6b8e23"/>
+<text x="427" y="23" text-anchor="middle" fill="#c9b98f" font-size="12" letter-spacing="3" font-family="'Cinzel', 'Trajan Pro', Georgia, 'Times New Roman', serif">DIÁRIO DE CAMPANHA</text>
+<clipPath id="c0"><rect x="28" y="58" height="22" width="0" style="animation: d0 24.0s linear infinite"/></clipPath>
+<text x="28" y="74" clip-path="url(#c0)" xml:space="preserve"><tspan fill="#f5d36b">&gt; </tspan><tspan fill="#e8a091">legião </tspan><tspan fill="#efe6d2">UNIFESP · Ciência da Computação + BCT</tspan></text>
+<clipPath id="c1"><rect x="28" y="88" height="22" width="0" style="animation: d1 24.0s linear infinite"/></clipPath>
+<text x="28" y="104" clip-path="url(#c1)" xml:space="preserve"><tspan fill="#f5d36b">&gt; </tspan><tspan fill="#e8a091">classe </tspan><tspan fill="#efe6d2">Analista de Dados &amp; BI · nível VIII</tspan></text>
+<clipPath id="c2"><rect x="28" y="118" height="22" width="0" style="animation: d2 24.0s linear infinite"/></clipPath>
+<text x="28" y="134" clip-path="url(#c2)" xml:space="preserve"><tspan fill="#f5d36b">&gt; </tspan><tspan fill="#e8a091">arsenal </tspan><tspan fill="#efe6d2">Python · SQL · Power BI · pandas · NumPy</tspan></text>
+<clipPath id="c3"><rect x="28" y="148" height="22" width="0" style="animation: d3 24.0s linear infinite"/></clipPath>
+<text x="28" y="164" clip-path="url(#c3)" xml:space="preserve"><tspan fill="#f5d36b">&gt; </tspan><tspan fill="#e8a091">glória </tspan><tspan fill="#efe6d2">13 contribuições no último ano · 4 repositórios</tspan></text>
+<clipPath id="c4"><rect x="28" y="178" height="22" width="0" style="animation: d4 24.0s linear infinite"/></clipPath>
+<text x="28" y="194" clip-path="url(#c4)" xml:space="preserve"><tspan fill="#f5d36b">&gt; </tspan><tspan fill="#e8a091">última marcha </tspan><tspan fill="#efe6d2">eclipseelunar · hoje</tspan></text>
+<clipPath id="c5"><rect x="28" y="208" height="22" width="0" style="animation: d5 24.0s linear infinite"/></clipPath>
+<text x="28" y="224" clip-path="url(#c5)" xml:space="preserve"><tspan fill="#f5d36b">&gt; </tspan><tspan fill="#e8a091">próxima missão </tspan><tspan fill="#f5d36b">estágio em Dados</tspan></text>
+<g style="animation: fim 24.0s linear infinite"><rect class="cur" x="310" y="211" width="9" height="16" fill="#f5d36b"/></g>
+</svg>

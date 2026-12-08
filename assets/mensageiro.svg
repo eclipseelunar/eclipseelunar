@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="84" viewBox="0 0 520 84" role="img" aria-label="Enviar mensagem no LinkedIn">
+<title>Mensageiro: LinkedIn</title>
+<defs><linearGradient id="ouro" x1="0" x2="0" y1="0" y2="1">
+<stop offset="0" stop-color="#fff1b8"/><stop offset=".45" stop-color="#f5d36b"/><stop offset="1" stop-color="#b8860b"/></linearGradient>
+<linearGradient id="brilhoMove" x1="0" x2="1">
+<stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+<clipPath id="bt"><rect x="6" y="6" width="508" height="72" rx="12"/></clipPath>
+<style>
+.aura { animation: aura 2s ease-in-out infinite alternate; }
+.varre { animation: varre 3.2s ease-in-out infinite; }
+.selo { transform-box: fill-box; transform-origin: center; animation: ginga 1.8s ease-in-out infinite alternate; }
+@keyframes aura { from { stroke-opacity: .25; } to { stroke-opacity: .9; } }
+@keyframes varre { 0% { transform: translateX(-140px); } 55%, 100% { transform: translateX(560px); } }
+@keyframes ginga { from { transform: rotate(-8deg); } to { transform: rotate(8deg); } }
+text { font-variant-numeric: lining-nums; }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+</style></defs>
+<rect class="aura" x="2" y="2" width="516" height="80" rx="15" fill="none" stroke="#f5d36b" stroke-width="3"/>
+<rect x="6" y="6" width="508" height="72" rx="12" fill="#1a100b" stroke="#b8860b"/>
+<g clip-path="url(#bt)"><rect class="varre" x="0" y="0" width="90" height="84" fill="url(#brilhoMove)" opacity=".5"/></g>
+<g class="selo"><rect x="28" y="22" width="40" height="40" rx="8" fill="#0a66c2"/>
+<text x="48" y="51" text-anchor="middle" font-size="24" font-weight="800" fill="#fff" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">in</text></g>
+<text x="88" y="38" fill="#f5d36b" font-size="17" font-weight="700" letter-spacing="3" font-family="'Cinzel', 'Trajan Pro', Georgia, 'Times New Roman', serif">ENVIAR MENSAGEM</text>
+<text x="88" y="60" fill="#c9b98f" font-size="13" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">linkedin.com/in/richard-carlo-missi  →</text>
+</svg>
