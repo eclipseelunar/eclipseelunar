@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="854" height="260" viewBox="0 0 854 260" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" role="img" aria-label="Diário de campanha: legião UNIFESP, classe Analista de Dados e BI, 13 contribuições no último ano, próxima missão estágio em Dados">
+<svg xmlns="http://www.w3.org/2000/svg" width="854" height="260" viewBox="0 0 854 260" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" role="img" aria-label="Diário de campanha: legião UNIFESP, classe Analista de Dados e BI, 14 contribuições no último ano, próxima missão estágio em Dados">
 <title>Diário de campanha</title>
 <style>@keyframes d0 { 0%, 3.33% { width: 0; animation-timing-function: steps(46, end); } 11.96%, 94% { width: 394px; } 100% { width: 0; } }
 @keyframes d1 { 0%, 13.83% { width: 0; animation-timing-function: steps(44, end); } 22.08%, 94% { width: 377px; } 100% { width: 0; } }
@@ -22,7 +22,7 @@
 <clipPath id="c2"><rect x="28" y="118" height="22" width="0" style="animation: d2 24.0s linear infinite"/></clipPath>
 <text x="28" y="134" clip-path="url(#c2)" xml:space="preserve"><tspan fill="#f5d36b">&gt; </tspan><tspan fill="#e8a091">arsenal </tspan><tspan fill="#efe6d2">Python · SQL · Power BI · pandas · NumPy</tspan></text>
 <clipPath id="c3"><rect x="28" y="148" height="22" width="0" style="animation: d3 24.0s linear infinite"/></clipPath>
-<text x="28" y="164" clip-path="url(#c3)" xml:space="preserve"><tspan fill="#f5d36b">&gt; </tspan><tspan fill="#e8a091">glória </tspan><tspan fill="#efe6d2">13 contribuições no último ano · 4 repositórios</tspan></text>
+<text x="28" y="164" clip-path="url(#c3)" xml:space="preserve"><tspan fill="#f5d36b">&gt; </tspan><tspan fill="#e8a091">glória </tspan><tspan fill="#efe6d2">14 contribuições no último ano · 4 repositórios</tspan></text>
 <clipPath id="c4"><rect x="28" y="178" height="22" width="0" style="animation: d4 24.0s linear infinite"/></clipPath>
 <text x="28" y="194" clip-path="url(#c4)" xml:space="preserve"><tspan fill="#f5d36b">&gt; </tspan><tspan fill="#e8a091">última marcha </tspan><tspan fill="#efe6d2">eclipseelunar · hoje</tspan></text>
 <clipPath id="c5"><rect x="28" y="208" height="22" width="0" style="animation: d5 24.0s linear infinite"/></clipPath>
