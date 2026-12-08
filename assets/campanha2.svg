@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="854" height="128" viewBox="0 0 854 128" role="img" aria-label="Campanha II: A Fortaleza dos Dados (server-authoritative-backend), vencida">
+<title>Campanha II: A Fortaleza dos Dados</title>
+<defs><linearGradient id="ouro" x1="0" x2="0" y1="0" y2="1">
+  <stop offset="0" stop-color="#fff1b8"/><stop offset=".45" stop-color="#f5d36b"/><stop offset="1" stop-color="#b8860b"/></linearGradient>
+<linearGradient id="brilhoMove" x1="0" x2="1">
+  <stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+<linearGradient id="perg" x1="0" x2="1"><stop offset="0" stop-color="#e9dcbc"/><stop offset=".5" stop-color="#f3e9d0"/><stop offset="1" stop-color="#e2d2ad"/></linearGradient>
+<style>
+.selo { animation: carimba .5s 0.5s cubic-bezier(.3,1.6,.5,1) both; transform-box: fill-box; transform-origin: center; }
+.vic { animation: carimba .45s 1.2s cubic-bezier(.3,1.6,.5,1) both; transform-box: fill-box; transform-origin: center; }
+@keyframes carimba { from { opacity: 0; transform: scale(1.8) rotate(-12deg); } }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+</style></defs>
+<path d="M14 6 H840 Q848 6 848 14 V114 Q848 122 840 122 H14 Q6 122 6 114 V14 Q6 6 14 6Z" fill="url(#perg)" stroke="#8a6a3a" stroke-width="1.5"/>
+<path d="M6 30 Q14 22 6 14 M848 30 Q840 22 848 14" stroke="#8a6a3a" fill="none" opacity=".5"/>
+<g class="selo"><circle cx="66" cy="64" r="38" fill="#9b1c1c"/><circle cx="66" cy="64" r="31" fill="none" stroke="#e8b4a0" stroke-opacity=".6" stroke-dasharray="3 3"/>
+<text x="66" y="74" text-anchor="middle" font-size="28" font-weight="700" fill="#f6dccb" font-family="'Cinzel', 'Trajan Pro', 'Cormorant Garamond', Georgia, 'Times New Roman', serif">II</text></g>
+<text x="124" y="36" fill="#7a1414" font-size="11" font-weight="700" letter-spacing="3" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">CAMPANHA II</text>
+<text x="124" y="62" fill="#2a1a0c" font-size="21" font-weight="700" font-family="'Cinzel', 'Trajan Pro', 'Cormorant Garamond', Georgia, 'Times New Roman', serif">A Fortaleza dos Dados</text>
+<text x="124" y="84" fill="#4a3620" font-size="12.5" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">schema versionado, migração sem perda, contador idempotente e rate limiting</text>
+<text x="124" y="106" fill="#6b5233" font-size="12" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif"><tspan font-weight="700">server-authoritative-backend</tspan>  ·  Luau · Rojo · StyLua · selene</text>
+<text x="826" y="36" text-anchor="end" fill="#7a5a20" font-size="11" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">Recompensa</text>
+<text x="826" y="54" text-anchor="end" fill="#5a3d10" font-size="12" font-weight="700" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">+consistência  +estatística  +segurança</text>
+<g class="vic"><rect x="712" y="72" width="114" height="34" rx="4" fill="none" stroke="#2f7a3a" stroke-width="2.5" transform="rotate(-6 769 89)"/>
+<text x="769" y="95" text-anchor="middle" fill="#2f7a3a" font-size="17" font-weight="700" letter-spacing="2" transform="rotate(-6 769 89)" font-family="'Cinzel', 'Trajan Pro', 'Cormorant Garamond', Georgia, 'Times New Roman', serif">VICTORIA</text></g>
+</svg>

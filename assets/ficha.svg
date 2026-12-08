@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="854" height="290" viewBox="0 0 854 290" role="img" aria-label="Ficha do jogador: classe Analista de Dados, nível VIII, 8 de 12 semestres, equipamento Python, SQL, Power BI, Git e Scrum">
+<title>Ficha do jogador</title>
+<defs><linearGradient id="ouro" x1="0" x2="0" y1="0" y2="1">
+  <stop offset="0" stop-color="#fff1b8"/><stop offset=".45" stop-color="#f5d36b"/><stop offset="1" stop-color="#b8860b"/></linearGradient>
+<linearGradient id="brilhoMove" x1="0" x2="1">
+  <stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+<linearGradient id="fundo" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#1d120c"/><stop offset="1" stop-color="#2b1610"/></linearGradient>
+<linearGradient id="xp" x1="0" x2="1"><stop offset="0" stop-color="#7a1414"/><stop offset="1" stop-color="#e0533a"/></linearGradient>
+<style>
+.barra { transform-box: fill-box; transform-origin: left; animation: enche 1.8s .4s cubic-bezier(.2,.7,.2,1) both; }
+.item { animation: entra .5s ease-out both; }
+.boss { animation: gira 14s linear infinite; transform-box: fill-box; transform-origin: center; }
+.varre { animation: varre 3.5s 2.4s ease-in-out infinite; }
+@keyframes enche { from { transform: scaleX(0); } }
+@keyframes entra { from { opacity: 0; transform: translateX(10px); } }
+@keyframes gira { to { transform: rotate(360deg); } }
+@keyframes varre { 0% { transform: translateX(-120px); } 50%, 100% { transform: translateX(400px); } }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+</style>
+<clipPath id="cxp"><rect x="190" y="200" width="320" height="18" rx="9"/></clipPath></defs>
+<rect x="1" y="1" width="852" height="288" rx="14" fill="url(#fundo)" stroke="#b8860b" stroke-width="2"/>
+<rect x="9" y="9" width="836" height="272" rx="10" fill="none" stroke="#b8860b" stroke-opacity=".35"/>
+<text x="28" y="44" fill="#f5d36b" font-size="14" letter-spacing="4" font-family="'Cinzel', 'Trajan Pro', 'Cormorant Garamond', Georgia, 'Times New Roman', serif">FICHA DO LEGIONÁRIO</text>
+<line x1="28" x2="826" y1="56" y2="56" stroke="#b8860b" stroke-opacity=".4"/>
+<g transform="translate(96 160)">
+  <path d="M-58 -82 Q0 -98 58 -82 L58 82 Q0 98 -58 82Z" fill="#9b1c1c" stroke="url(#ouro)" stroke-width="4"/>
+  <path d="M-44 -66 Q0 -78 44 -66 L44 66 Q0 78 -44 66Z" fill="none" stroke="#f5d36b" stroke-opacity=".5" stroke-width="1.5"/>
+  <g class="boss"><circle r="24" fill="url(#ouro)"/><path d="M0 -20 L5 -5 L20 0 L5 5 L0 20 L-5 5 L-20 0 L-5 -5Z" fill="#8a6414"/></g>
+  <text y="-40" text-anchor="middle" font-size="16" font-weight="700" fill="#f5d36b" font-family="'Cinzel', 'Trajan Pro', 'Cormorant Garamond', Georgia, 'Times New Roman', serif">R·C·M</text>
+  <text y="56" text-anchor="middle" font-size="12" font-weight="700" fill="#f5d36b" letter-spacing="2" font-family="'Cinzel', 'Trajan Pro', 'Cormorant Garamond', Georgia, 'Times New Roman', serif">SPQD</text>
+</g>
+<text x="190" y="96" fill="#efe6d2" font-size="25" font-weight="700" font-family="'Cinzel', 'Trajan Pro', 'Cormorant Garamond', Georgia, 'Times New Roman', serif">Richard Carlo Missi</text>
+<text x="190" y="122" fill="#c9b98f" font-size="13" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">Classe: <tspan fill="#f5d36b" font-weight="700">Analista de Dados &amp; BI</tspan></text>
+<text x="190" y="144" fill="#c9b98f" font-size="13" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">Legião: <tspan fill="#efe6d2">UNIFESP · Ciência da Computação + BCT</tspan></text>
+<text x="190" y="166" fill="#c9b98f" font-size="13" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">Idiomas: <tspan fill="#efe6d2">Português (nativo) · Inglês (B2)</tspan></text>
+<text x="190" y="192" fill="#f5d36b" font-size="12" font-weight="700" letter-spacing="2" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">NÍVEL VIII</text>
+<text x="510" y="192" text-anchor="end" fill="#c9b98f" font-size="11" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">XP: semestre 8 de 12</text>
+<rect x="190" y="200" width="320" height="18" rx="9" fill="#0f0906" stroke="#4a3418"/>
+<g clip-path="url(#cxp)"><rect class="barra" x="190" y="200" width="213" height="18" fill="url(#xp)"/>
+<rect class="varre" x="190" y="200" width="60" height="18" fill="url(#brilhoMove)"/></g>
+<text x="350" y="213" text-anchor="middle" fill="#fff" font-size="11" font-weight="700" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">67%</text>
+<text x="190" y="246" fill="#c9b98f" font-size="12" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">Campanhas vencidas: <tspan fill="#f5d36b" font-weight="700">III</tspan>   ·   Próxima: <tspan fill="#efe6d2">estágio em Dados</tspan></text>
+<text x="548" y="74" fill="#f5d36b" font-size="12" letter-spacing="3" font-family="'Cinzel', 'Trajan Pro', 'Cormorant Garamond', Georgia, 'Times New Roman', serif">EQUIPAMENTO</text>
+<g class="item" style="animation-delay:0.30s"><rect x="548" y="81" width="282" height="28" rx="5" fill="#1c120c" stroke="#4a3418"/><g transform="translate(566 95)"><path d="M0 -11 L3 4 L0 7 L-3 4Z" fill="#dfe6ee"/><rect x="-6" y="5" width="12" height="2.5" fill="#f5d36b"/><rect x="-1.2" y="7" width="2.4" height="5" fill="#7a4f22"/></g><text x="584" y="100" fill="#f5d36b" font-size="13" font-weight="700" font-family="'Cinzel', 'Trajan Pro', 'Cormorant Garamond', Georgia, 'Times New Roman', serif">Gládio</text><text x="676" y="100" fill="#d8ccb0" font-size="11.5" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">Python · pandas · NumPy</text></g><g class="item" style="animation-delay:0.45s"><rect x="548" y="115" width="282" height="28" rx="5" fill="#1c120c" stroke="#4a3418"/><g transform="translate(566 129)"><rect x="-7" y="-10" width="14" height="20" rx="4" fill="#9b1c1c" stroke="#f5d36b"/><circle r="2.6" fill="#f5d36b"/></g><text x="584" y="134" fill="#f5d36b" font-size="13" font-weight="700" font-family="'Cinzel', 'Trajan Pro', 'Cormorant Garamond', Georgia, 'Times New Roman', serif">Escudo</text><text x="676" y="134" fill="#d8ccb0" font-size="11.5" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">SQL · NoSQL · modelagem</text></g><g class="item" style="animation-delay:0.60s"><rect x="548" y="149" width="282" height="28" rx="5" fill="#1c120c" stroke="#4a3418"/><g transform="translate(566 163)"><line x1="-9" y1="9" x2="8" y2="-8" stroke="#7a4f22" stroke-width="2"/><path d="M8 -8 L11 -11 L6 -10Z" fill="#dfe6ee"/></g><text x="584" y="168" fill="#f5d36b" font-size="13" font-weight="700" font-family="'Cinzel', 'Trajan Pro', 'Cormorant Garamond', Georgia, 'Times New Roman', serif">Pilo</text><text x="676" y="168" fill="#d8ccb0" font-size="11.5" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">Power BI · Excel Avançado</text></g><g class="item" style="animation-delay:0.75s"><rect x="548" y="183" width="282" height="28" rx="5" fill="#1c120c" stroke="#4a3418"/><g transform="translate(566 197)"><path d="M-8 6 C-8 -8 8 -8 8 6 L4 6 L4 0 L-4 0 L-4 6Z" fill="#f5d36b"/><path d="M-6 -6 C-2 -14 6 -14 9 -9" stroke="#9b1c1c" stroke-width="3" fill="none"/></g><text x="584" y="202" fill="#f5d36b" font-size="13" font-weight="700" font-family="'Cinzel', 'Trajan Pro', 'Cormorant Garamond', Georgia, 'Times New Roman', serif">Elmo</text><text x="676" y="202" fill="#d8ccb0" font-size="11.5" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">Git · Docker · Linux</text></g><g class="item" style="animation-delay:0.90s"><rect x="548" y="217" width="282" height="28" rx="5" fill="#1c120c" stroke="#4a3418"/><g transform="translate(566 231)"><line x1="0" y1="-11" x2="0" y2="11" stroke="#7a4f22" stroke-width="2"/><rect x="0" y="-10" width="11" height="9" fill="#9b1c1c"/><circle cx="0" cy="-11" r="2" fill="#f5d36b"/></g><text x="584" y="236" fill="#f5d36b" font-size="13" font-weight="700" font-family="'Cinzel', 'Trajan Pro', 'Cormorant Garamond', Georgia, 'Times New Roman', serif">Estandarte</text><text x="676" y="236" fill="#d8ccb0" font-size="11.5" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">Scrum · Kanban</text></g>
+</svg>
