@@ -4,7 +4,6 @@
   <b>Ciência da Computação na UNIFESP</b> (8º semestre) · Análise de Dados, Engenharia de Dados e BI
   <br /><br />
   <a href="https://www.linkedin.com/in/richard-carlo-missi"><img src="https://img.shields.io/badge/LinkedIn-0A66C2?style=flat-square&logo=linkedin&logoColor=white" alt="LinkedIn" /></a>
-  <a href="https://github.com/eclipseelunar"><img src="https://img.shields.io/badge/GitHub-eclipseelunar-30363d?style=flat-square&logo=github&logoColor=white" alt="GitHub" /></a>
 </p>
 
 ## Sobre
