@@ -4,9 +4,9 @@
 @keyframes d1 { 0%, 13.83% { width: 0; animation-timing-function: steps(44, end); } 22.08%, 94% { width: 377px; } 100% { width: 0; } }
 @keyframes d2 { 0%, 23.96% { width: 0; animation-timing-function: steps(50, end); } 33.33%, 94% { width: 428px; } 100% { width: 0; } }
 @keyframes d3 { 0%, 35.21% { width: 0; animation-timing-function: steps(56, end); } 45.71%, 94% { width: 478px; } 100% { width: 0; } }
-@keyframes d4 { 0%, 47.58% { width: 0; animation-timing-function: steps(36, end); } 54.33%, 94% { width: 309px; } 100% { width: 0; } }
-@keyframes d5 { 0%, 56.21% { width: 0; animation-timing-function: steps(33, end); } 62.40%, 94% { width: 284px; } 100% { width: 0; } }
-@keyframes fim { 0%, 62.60% { opacity: 0; } 63.02%, 94% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes d4 { 0%, 47.58% { width: 0; animation-timing-function: steps(37, end); } 54.52%, 94% { width: 318px; } 100% { width: 0; } }
+@keyframes d5 { 0%, 56.40% { width: 0; animation-timing-function: steps(33, end); } 62.58%, 94% { width: 284px; } 100% { width: 0; } }
+@keyframes fim { 0%, 62.79% { opacity: 0; } 63.21%, 94% { opacity: 1; } 100% { opacity: 0; } }
 .cur { animation: pisca 1s steps(1) infinite; }
 @keyframes pisca { 50% { opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; } clipPath rect { width: 900px; } }</style>
@@ -24,7 +24,7 @@
 <clipPath id="c3"><rect x="28" y="148" height="22" width="0" style="animation: d3 24.0s linear infinite"/></clipPath>
 <text x="28" y="164" clip-path="url(#c3)" xml:space="preserve"><tspan fill="#f5d36b">&gt; </tspan><tspan fill="#e8a091">glória </tspan><tspan fill="#efe6d2">14 contribuições no último ano · 4 repositórios</tspan></text>
 <clipPath id="c4"><rect x="28" y="178" height="22" width="0" style="animation: d4 24.0s linear infinite"/></clipPath>
-<text x="28" y="194" clip-path="url(#c4)" xml:space="preserve"><tspan fill="#f5d36b">&gt; </tspan><tspan fill="#e8a091">última marcha </tspan><tspan fill="#efe6d2">eclipseelunar · hoje</tspan></text>
+<text x="28" y="194" clip-path="url(#c4)" xml:space="preserve"><tspan fill="#f5d36b">&gt; </tspan><tspan fill="#e8a091">última marcha </tspan><tspan fill="#efe6d2">eclipseelunar · ontem</tspan></text>
 <clipPath id="c5"><rect x="28" y="208" height="22" width="0" style="animation: d5 24.0s linear infinite"/></clipPath>
 <text x="28" y="224" clip-path="url(#c5)" xml:space="preserve"><tspan fill="#f5d36b">&gt; </tspan><tspan fill="#e8a091">próxima missão </tspan><tspan fill="#f5d36b">estágio em Dados</tspan></text>
 <g style="animation: fim 24.0s linear infinite"><rect class="cur" x="310" y="211" width="9" height="16" fill="#f5d36b"/></g>
