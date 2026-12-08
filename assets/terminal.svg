@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="854" height="420" viewBox="0 0 854 420" font-family='ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace' font-size="14" role="img" aria-label="Terminal Python: tabela com as áreas de atuação e as ferramentas de cada uma"><title>Competências em forma de tabela pandas</title><style>@keyframes d0 { 0%, 2.31% { width: 0; animation-timing-function: steps(8, end); } 3.27%, 96% { width: 71px; } 100% { width: 0; } }
+@keyframes d1 { 0%, 5.19% { width: 0; animation-timing-function: steps(23, end); } 10.06%, 96% { width: 198px; } 100% { width: 0; } }
+@keyframes d2 { 0%, 11.98% { width: 0; animation-timing-function: steps(41, end); } 20.65%, 96% { width: 350px; } 100% { width: 0; } }
+@keyframes d3 { 0%, 22.58% { width: 0; animation-timing-function: steps(35, end); } 29.98%, 96% { width: 299px; } 100% { width: 0; } }
+@keyframes r0 { 0%, 31.90% { opacity: 0; transform: translateY(4px); } 32.87%, 96% { opacity: 1; transform: none; } 100% { opacity: 0; } }
+@keyframes r1 { 0%, 32.75% { opacity: 0; transform: translateY(4px); } 33.71%, 96% { opacity: 1; transform: none; } 100% { opacity: 0; } }
+@keyframes r2 { 0%, 33.60% { opacity: 0; transform: translateY(4px); } 34.56%, 96% { opacity: 1; transform: none; } 100% { opacity: 0; } }
+@keyframes r3 { 0%, 34.44% { opacity: 0; transform: translateY(4px); } 35.40%, 96% { opacity: 1; transform: none; } 100% { opacity: 0; } }
+@keyframes r4 { 0%, 35.29% { opacity: 0; transform: translateY(4px); } 36.25%, 96% { opacity: 1; transform: none; } 100% { opacity: 0; } }
+@keyframes r5 { 0%, 36.13% { opacity: 0; transform: translateY(4px); } 37.10%, 96% { opacity: 1; transform: none; } 100% { opacity: 0; } }
+@keyframes r6 { 0%, 36.98% { opacity: 0; transform: translateY(4px); } 37.94%, 96% { opacity: 1; transform: none; } 100% { opacity: 0; } }
+@keyframes fim { 0%, 38.98% { opacity: 0; } 39.75%, 96% { opacity: 1; } 100% { opacity: 0; } }
+.cur { animation: pisca 1s steps(1) infinite; }
+@keyframes pisca { 50% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; } clipPath rect { width: 900px; } }</style>
+<rect x=".5" y=".5" width="853" height="419" rx="10" fill="#0d1117" stroke="#30363d"/>
+<path d="M.5 34V10.5a10 10 0 0 1 10-10h833a10 10 0 0 1 10 10V34Z" fill="#151b23"/>
+<line x1=".5" x2="853.5" y1="34" y2="34" stroke="#30363d"/>
+<circle cx="20" cy="17" r="5.5" fill="#ff5f57"/><circle cx="38" cy="17" r="5.5" fill="#febc2e"/><circle cx="56" cy="17" r="5.5" fill="#28c840"/>
+<text x="427" y="22" fill="#9198a1" font-size="12" text-anchor="middle">richard@unifesp: ~/perfil</text>
+<clipPath id="c0"><rect x="24" y="48" height="22" width="0" style="animation: d0 26.0s linear infinite"/></clipPath>
+<text x="24" y="64" clip-path="url(#c0)" xml:space="preserve"><tspan fill="#3fb950">$ </tspan><tspan fill="#e6edf3">python</tspan></text>
+<clipPath id="c1"><rect x="24" y="76" height="22" width="0" style="animation: d1 26.0s linear infinite"/></clipPath>
+<text x="24" y="92" clip-path="url(#c1)" xml:space="preserve"><tspan fill="#9198a1">&gt;&gt;&gt; </tspan><tspan fill="#ff7b72">import </tspan><tspan fill="#e6edf3">pandas </tspan><tspan fill="#ff7b72">as </tspan><tspan fill="#e6edf3">pd</tspan></text>
+<clipPath id="c2"><rect x="24" y="104" height="22" width="0" style="animation: d2 26.0s linear infinite"/></clipPath>
+<text x="24" y="120" clip-path="url(#c2)" xml:space="preserve"><tspan fill="#9198a1">&gt;&gt;&gt; </tspan><tspan fill="#e6edf3">perfil = pd.</tspan><tspan fill="#bc8cff">read_json</tspan><tspan fill="#e6edf3">(</tspan><tspan fill="#a5d6ff">"richard.json"</tspan><tspan fill="#e6edf3">)</tspan></text>
+<clipPath id="c3"><rect x="24" y="132" height="22" width="0" style="animation: d3 26.0s linear infinite"/></clipPath>
+<text x="24" y="148" clip-path="url(#c3)" xml:space="preserve"><tspan fill="#9198a1">&gt;&gt;&gt; </tspan><tspan fill="#e6edf3">perfil[[</tspan><tspan fill="#a5d6ff">"area"</tspan><tspan fill="#e6edf3">, </tspan><tspan fill="#a5d6ff">"ferramentas"</tspan><tspan fill="#e6edf3">]]</tspan></text>
+<g style="animation: r0 26.0s linear infinite"><text x="24" y="182" fill="#9198a1" font-weight="600"></text><text x="64" y="182" fill="#9198a1" font-weight="600">area</text><text x="220" y="182" fill="#9198a1" font-weight="600">ferramentas</text></g>
+<g style="animation: r0 26.0s linear infinite"><line x1="24" x2="560" y1="191" y2="191" stroke="#30363d"/></g>
+<g style="animation: r1 26.0s linear infinite"><text x="24" y="216" fill="#9198a1">0</text><text x="64" y="216" fill="#e6edf3">Dados e SQL</text><text x="220" y="216" fill="#e6edf3">SQL, NoSQL, Modelagem de Dados</text></g>
+<g style="animation: r2 26.0s linear infinite"><text x="24" y="242" fill="#9198a1">1</text><text x="64" y="242" fill="#e6edf3">Análise</text><text x="220" y="242" fill="#e6edf3">Python, Pandas, NumPy, estatística</text></g>
+<g style="animation: r3 26.0s linear infinite"><text x="24" y="268" fill="#9198a1">2</text><text x="64" y="268" fill="#e6edf3">BI</text><text x="220" y="268" fill="#e6edf3">Power BI, Excel Avançado</text></g>
+<g style="animation: r4 26.0s linear infinite"><text x="24" y="294" fill="#9198a1">3</text><text x="64" y="294" fill="#e6edf3">Pipelines</text><text x="220" y="294" fill="#e6edf3">APIs REST, ETL, cache por hash</text></g>
+<g style="animation: r5 26.0s linear infinite"><text x="24" y="320" fill="#9198a1">4</text><text x="64" y="320" fill="#e6edf3">Backend</text><text x="220" y="320" fill="#e6edf3">schema versionado, migrações</text></g>
+<g style="animation: r6 26.0s linear infinite"><text x="24" y="346" fill="#9198a1">5</text><text x="64" y="346" fill="#e6edf3">Ferramentas</text><text x="220" y="346" fill="#e6edf3">Git, Docker, Linux / Bash</text></g>
+<g style="animation: fim 26.0s linear infinite"><text x="24" y="386" fill="#9198a1">&gt;&gt;&gt; </text><rect class="cur" x="58" y="373" width="8" height="16" fill="#e6edf3"/></g>
+</svg>
