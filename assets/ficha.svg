@@ -29,7 +29,7 @@ text { font-variant-numeric: lining-nums; }
 <rect x="1" y="1" width="852" height="354" rx="14" fill="url(#fundo)" stroke="#b8860b" stroke-width="2"/>
 <rect x="9" y="9" width="836" height="338" rx="10" fill="none" stroke="#b8860b" stroke-opacity=".35"/>
 <text x="28" y="44" fill="#f5d36b" font-size="14" letter-spacing="4" font-family="'Cinzel', 'Trajan Pro', Georgia, 'Times New Roman', serif">FICHA DO LEGIONÁRIO</text>
-<text x="826" y="44" text-anchor="end" fill="#8a7a5a" font-size="11" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">atualizada em 08/12/2026</text>
+<text x="826" y="44" text-anchor="end" fill="#8a7a5a" font-size="11" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">atualizada em 09/12/2026</text>
 <line x1="28" x2="826" y1="56" y2="56" stroke="#b8860b" stroke-opacity=".4"/>
 <g transform="translate(96 166)">
 <path d="M-58 -82 Q0 -98 58 -82 L58 82 Q0 98 -58 82Z" fill="#9b1c1c" stroke="url(#ouro)" stroke-width="4"/>
