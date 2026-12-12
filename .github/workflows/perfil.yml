@@ -1,7 +1,7 @@
 name: Atualizar perfil
 
 # Todo dia redesenha as imagens do perfil com dados ao vivo do GitHub
-# (contribuições, repositórios, linguagens, commits por projeto) e o Draco.
+# (contribuições, repositórios, linguagens, commits por projeto) e a serpente.
 on:
   schedule:
     - cron: "0 9 * * *"   # 06:00 em Brasília
@@ -32,12 +32,12 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: python scripts/gerar.py assets
 
-      - name: Gerar o Draco (calendário de contribuições)
+      - name: Gerar a serpente dourada (calendário de contribuições)
         uses: Platane/snk@v3
         with:
           github_user_name: ${{ github.repository_owner }}
           outputs: |
-            assets/draco.svg?color_snake=#f5d36b&color_dots=#2a1a10,#5a1f0e,#8b2a1a,#c0761e,#f5d36b
+            assets/serpente.svg?color_snake=#fff1bf&color_dots=#1b1a14,#3d3418,#6b5520,#a8842c,#e8c66a
 
       - name: Salvar as imagens
         run: |

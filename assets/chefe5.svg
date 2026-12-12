@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="854" height="146" viewBox="0 0 854 146" role="img" aria-label="Chefe V: O Guardião da Fortaleza (server-authoritative-backend), derrotado. 1 commit · último sítio de graça 07/12/2026">
+<title>Chefe V: O Guardião da Fortaleza</title>
+<defs><linearGradient id="ouro" x1="0" x2="0" y1="0" y2="1">
+<stop offset="0" stop-color="#fff1bf"/><stop offset=".45" stop-color="#e8c66a"/><stop offset="1" stop-color="#a8842c"/></linearGradient>
+<linearGradient id="brilhoMove" x1="0" x2="1">
+<stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+<linearGradient id="pedra" x1="0" x2="1"><stop offset="0" stop-color="#16140f"/><stop offset=".55" stop-color="#1f1c14"/><stop offset="1" stop-color="#14120d"/></linearGradient>
+<linearGradient id="faixa" x1="0" x2="1"><stop offset="0" stop-color="#000" stop-opacity="0"/><stop offset=".25" stop-color="#000" stop-opacity=".75"/><stop offset=".75" stop-color="#000" stop-opacity=".75"/><stop offset="1" stop-color="#000" stop-opacity="0"/></linearGradient>
+<radialGradient id="aura" cx=".5" cy=".5"><stop offset="0" stop-color="#e8c66a" stop-opacity=".45"/><stop offset="1" stop-color="#e8c66a" stop-opacity="0"/></radialGradient>
+<style>
+.aura { animation: aura 2.4s ease-in-out infinite alternate; }
+.abatido { animation: abatido 8s 3.5s ease-in-out infinite; opacity: 0; }
+.letras { animation: abre 8s 3.5s ease-out infinite; }
+.trilha { animation: anda 1.6s linear infinite; }
+@keyframes aura { from { opacity: .35; } to { opacity: 1; } }
+@keyframes abatido { 0% { opacity: 0; } 10%, 82% { opacity: 1; } 94%, 100% { opacity: 0; } }
+@keyframes abre { 0% { letter-spacing: 0px; } 30%, 100% { letter-spacing: 2px; } }
+@keyframes anda { to { stroke-dashoffset: -24; } }
+text { font-variant-numeric: lining-nums; }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .abatido { opacity: 1; } }
+</style></defs>
+<path d="M14 6 H840 Q848 6 848 14 V132 Q848 140 840 140 H14 Q6 140 6 132 V14 Q6 6 14 6Z" fill="url(#pedra)" stroke="#a8842c" stroke-opacity=".7" stroke-width="1.5"/>
+<g class="aura"><circle cx="66" cy="70" r="50" fill="url(#aura)"/></g>
+<circle cx="66" cy="70" r="36" fill="#0d0c09" stroke="url(#ouro)" stroke-width="2.5"/>
+<circle cx="66" cy="70" r="29" fill="none" stroke="#a8842c" stroke-opacity=".6" stroke-dasharray="2 4"/>
+<text x="66" y="80" text-anchor="middle" font-size="26" font-weight="700" fill="url(#ouro)" font-family="'Cinzel', 'Trajan Pro', Georgia, 'Times New Roman', serif">V</text>
+<text x="124" y="34" fill="#a8842c" font-size="11" font-weight="700" letter-spacing="3" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">CHEFE V</text>
+<text x="124" y="60" fill="#ece3cc" font-size="21" font-weight="700" font-family="'Cinzel', 'Trajan Pro', Georgia, 'Times New Roman', serif">O Guardião da Fortaleza</text>
+<text x="124" y="82" fill="#b9ad8f" font-size="12.5" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">schema versionado, migração sem perda, contador idempotente e rate limiting</text>
+<text x="124" y="103" fill="#9a8f74" font-size="12" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif"><tspan font-weight="700" fill="#b9ad8f">server-authoritative-backend</tspan>  ·  Luau · Rojo · StyLua · selene</text>
+<text x="124" y="124" fill="#e8c66a" font-size="11.5" font-weight="600" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">✦ 1 commit · último sítio de graça 07/12/2026</text>
+<text x="826" y="34" text-anchor="end" fill="#8a7d5e" font-size="11" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">Runas obtidas</text>
+<text x="826" y="52" text-anchor="end" fill="#e8c66a" font-size="12" font-weight="700" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">+consistência  +estatística</text>
+<g class="abatido"><rect x="640" y="66" width="200" height="44" fill="url(#faixa)"/>
+<text x="826" y="82" text-anchor="end" fill="#b9ad8f" font-size="10" letter-spacing="3" font-family="'Cinzel', 'Trajan Pro', Georgia, 'Times New Roman', serif">GRANDE</text>
+<text class="letras" x="826" y="102" text-anchor="end" fill="url(#ouro)" font-size="16" font-weight="700" font-family="'Cinzel', 'Trajan Pro', Georgia, 'Times New Roman', serif">INIMIGO ABATIDO</text></g>
+<line class="trilha" x1="440" x2="836" y1="131" y2="131" stroke="#a8842c" stroke-width="2" stroke-dasharray="2 10" stroke-linecap="round" opacity=".6"/>
+</svg>
