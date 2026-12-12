@@ -36,29 +36,30 @@ DEFS = f"""<linearGradient id="ouro" x1="0" x2="0" y1="0" y2="1">
 <stop offset=".5" stop-color="{OURO2}" stop-opacity=".85"/><stop offset="1" stop-color="{OURO2}" stop-opacity="0"/></linearGradient>
 <filter id="aura" x="-20%" y="-80%" width="140%" height="260%"><feGaussianBlur stdDeviation="5"/></filter>"""
 
-# chefe, repositório, descrição, tecnologias
-CHEFES = [
-    ("O Tesoureiro Duplicado", "accounts-payable-sql",
-     "conciliação bancária, aging e pagamento duplicado em SQL, com 9 consultas testadas",
-     "SQL · SQLite · window functions · Python"),
-    ("O Devorador da Moeda", "brazil-inflation-analysis",
-     "inflação contra a meta, juro real e repasse do dólar com dados do Banco Central",
-     "Python · pandas · matplotlib · API do BCB"),
-    ("O Senhor do Diploma", "brazil-labor-market",
-     "quanto o diploma rende em cada estado e o desemprego desde 2012 (PNAD Contínua)",
+# título do projeto (em palavras simples), categoria, repositório, o que faz, ferramentas
+PROJETOS = [
+    ("Contas a pagar em SQL", "análise de dados · SQL", "accounts-payable-sql",
+     "banco de dados de uma empresa fictícia: conciliação bancária, atrasos e pagamento duplicado",
+     "SQL · SQLite · Python · 9 testes automáticos"),
+    ("Inflação, juros e dólar no Brasil", "análise de dados · Python", "brazil-inflation-analysis",
+     "inflação contra a meta e juro real desde 2000, com dados do Banco Central atualizados todo mês",
+     "Python · pandas · matplotlib · API do Banco Central"),
+    ("Diploma, renda e desemprego", "análise de dados · Python", "brazil-labor-market",
+     "quanto o diploma aumenta a renda em cada estado e o desemprego desde 2012, com dados do IBGE",
      "Python · pandas · matplotlib · API do IBGE"),
-    ("O Cartógrafo das Três Fontes", "geo-raster-pipeline",
-     "IBGE, NASA e AWS numa só grade de coordenadas, com reprojeção em NumPy",
+    ("Pipeline de dados geográficos", "engenharia de dados · ETL", "geo-raster-pipeline",
+     "junta dados públicos do IBGE, da NASA e da AWS numa só grade de mapa",
      "Python · NumPy · Pillow · pytest"),
-    ("O Guardião da Fortaleza", "server-authoritative-backend",
-     "schema versionado, migração sem perda, contador idempotente e rate limiting",
+    ("Camada de dados de um backend", "engenharia de dados", "server-authoritative-backend",
+     "dados salvos com versão, migração sem perda e proteção contra repetição e abuso",
      "Luau · Rojo · StyLua · selene"),
-    ("O Ferreiro das Cenas", "procedural-render-pipeline",
-     "um roteiro em JSON vira cena 3D por código, com cache por hash e fala alinhada",
+    ("Automação de cenas 3D", "automação · Python", "procedural-render-pipeline",
+     "um roteiro em JSON vira uma cena 3D no Blender por código, com cache e legendas automáticas",
      "Python · Blender API · Whisper · ffmpeg"),
 ]
-EQUIPAMENTO = [("Armamento · mão direita", "Python · pandas"), ("Armamento · mão esquerda", "SQL · NoSQL"),
-               ("Catalisador", "Power BI · Excel"), ("Talismãs", "Git · Docker"), ("Cinzas de guerra", "Scrum · Kanban")]
+FERRAMENTAS = [("Análise de dados", "Python · pandas · NumPy"), ("Bancos de dados", "SQL · SQLite · NoSQL"),
+               ("BI e planilhas", "Power BI · Excel"), ("Engenharia", "Git · Docker · GitHub Actions"),
+               ("Métodos ágeis", "Scrum · Kanban")]
 MESES = ["JAN", "FEV", "MAR", "ABR", "MAI", "JUN", "JUL", "AGO", "SET", "OUT", "NOV", "DEZ"]
 
 
@@ -181,8 +182,8 @@ def capa():
         f'style="animation-delay:{-rnd.uniform(0, 5):.1f}s"/>' for _ in range(12))
     nome = "RICHARD CARLO MISSI"
     texto_nome = f'x="427" y="349" text-anchor="middle" font-size="30" letter-spacing="7" {SERIF}'
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" aria-label="Richard Carlo Missi, Maculado dos Dados: Análise de Dados, Engenharia de Dados e BI. Pintura: um guerreiro de capa, ao lado de uma chama dourada, olha uma árvore dourada gigante sobre uma cidade.">
-<title>Richard Carlo Missi · Maculado dos Dados</title>
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" aria-label="Richard Carlo Missi, estudante de Ciência da Computação na UNIFESP: Análise de Dados e BI com SQL, Python e Power BI, em busca de estágio. Pintura: um guerreiro de capa, ao lado de uma chama dourada, olha uma árvore dourada gigante sobre uma cidade.">
+<title>Richard Carlo Missi · Análise de Dados e BI</title>
 <defs>{DEFS}
 <linearGradient id="guia" gradientUnits="userSpaceOnUse" x1="{GX}" y1="{GY}" x2="{ALVO[0]}" y2="{ALVO[1]}">
 <stop offset="0" stop-color="{OURO_CLARO}" stop-opacity=".2"/><stop offset=".25" stop-color="{OURO_CLARO}" stop-opacity=".95"/>
@@ -222,42 +223,43 @@ def capa():
 {"".join(folhas)}
 <circle class="chama" cx="{GX}" cy="{GY + 8}" r="16" fill="url(#chamaLuz)"/>
 {brasas}
-<line x1="172" x2="276" y1="309" y2="309" stroke="url(#fio)" stroke-width="1.2"/><line x1="578" x2="682" y1="309" y2="309" stroke="url(#fio)" stroke-width="1.2"/>
-<rect x="279" y="306" width="5" height="5" transform="rotate(45 281.5 308.5)" fill="{OURO}"/>
-<rect x="570" y="306" width="5" height="5" transform="rotate(45 572.5 308.5)" fill="{OURO}"/>
-<text x="427" y="313" text-anchor="middle" font-size="11" letter-spacing="6" fill="#dcc890" {SERIF}>MACULADO DOS DADOS</text>
+<line x1="104" x2="208" y1="309" y2="309" stroke="url(#fio)" stroke-width="1.2"/><line x1="646" x2="750" y1="309" y2="309" stroke="url(#fio)" stroke-width="1.2"/>
+<rect x="212" y="306" width="5" height="5" transform="rotate(45 214.5 308.5)" fill="{OURO}"/>
+<rect x="637" y="306" width="5" height="5" transform="rotate(45 639.5 308.5)" fill="{OURO}"/>
+<text x="427" y="313" text-anchor="middle" font-size="11" letter-spacing="4" fill="#dcc890" {SERIF}>CIÊNCIA DA COMPUTAÇÃO · UNIFESP</text>
 <text {texto_nome} fill="{OURO}" opacity=".55" filter="url(#aura)">{nome}</text>
 <text {texto_nome} fill="url(#ouro)">{nome}</text>
 <g clip-path="url(#cNome)"><rect class="varre" x="0" y="320" width="120" height="36" fill="url(#brilhoMove)"/></g>
-<text x="427" y="370" text-anchor="middle" font-size="13" font-style="italic" fill="#d6ccb0" {SERIF}>Análise de Dados · Engenharia de Dados · Business Intelligence</text>
+<text x="427" y="370" text-anchor="middle" font-size="13" font-style="italic" fill="#d6ccb0" {SERIF}>Análise de Dados e BI  ·  SQL · Python · Power BI  ·  em busca de estágio</text>
 </svg>
 '''
 
 
-# =================================================================== STATUS
-def status(d):
+# =================================================================== RESUMO
+def resumo(d):
+    """Resumo para quem recruta, no visual dos menus do jogo: formação, foco e ferramentas."""
     W, H = 854, 318
-    esq = [("Nível", "VIII", "semestre 8 de 12"),
-           ("Runas", str(d["contribuicoes"]), "contribuições no último ano"),
-           ("Repositórios", str(d["repos"]), "públicos"),
-           ("Commits", str(d["commits"]), "nos projetos"),
-           ("Último sítio de graça", ha_dias(d["dias"]), d["ultimo_repo"]),
-           ("Origem", "UNIFESP", "Ciência da Computação + BCT")]
+    projetos = len(d["por_repo"])
+    esq = [("Curso", "Ciência da Computação"),
+           ("Universidade", "UNIFESP · 8º semestre"),
+           ("Também cursa", "Ciência e Tecnologia (BCT)"),
+           ("Foco", "Análise de Dados e BI"),
+           ("Idiomas", "Português · Inglês B2"),
+           ("Procura", "Estágio em Dados")]
     linhas, alvos = [], []
     y0, passo = 132, 27
-    for i, (rot, val, nota) in enumerate(esq):
+    for i, (rot, val) in enumerate(esq):
         y = y0 + i * passo
         alvos.append((36, y))
-        linhas.append(f'<text x="48" y="{y}" fill="{AREIA}" font-size="14" {SERIF}>{rot}'
-                      f'<tspan fill="{APAGADO}" font-size="11" font-style="italic" dx="8">{escape(nota)}</tspan></text>'
-                      f'<text x="404" y="{y}" text-anchor="end" fill="{TEXTO}" font-size="15" {SERIF}>{escape(val)}</text>'
+        cor = OURO if rot == "Procura" else TEXTO
+        linhas.append(f'<text x="48" y="{y}" fill="{AREIA}" font-size="14" {SERIF}>{rot}</text>'
+                      f'<text x="404" y="{y}" text-anchor="end" fill="{cor}" font-size="15" {SERIF}>{escape(val)}</text>'
                       f'<line x1="40" x2="404" y1="{y + 9}" y2="{y + 9}" stroke="url(#fio)" stroke-opacity=".5"/>')
-    eq_y0 = 108
-    for i, (slot, item) in enumerate(EQUIPAMENTO):
-        y = eq_y0 + i * passo
+    for i, (cat, itens) in enumerate(FERRAMENTAS):
+        y = 108 + i * passo
         alvos.append((458, y))
-        linhas.append(f'<text x="470" y="{y}" fill="{APAGADO}" font-size="12" font-style="italic" {SERIF}>{slot}</text>'
-                      f'<text x="818" y="{y}" text-anchor="end" fill="{TEXTO}" font-size="14.5" {SERIF}>{item}</text>'
+        linhas.append(f'<text x="470" y="{y}" fill="{APAGADO}" font-size="12.5" font-style="italic" {SERIF}>{cat}</text>'
+                      f'<text x="818" y="{y}" text-anchor="end" fill="{TEXTO}" font-size="14.5" {SERIF}>{itens}</text>'
                       f'<line x1="462" x2="818" y1="{y + 9}" y2="{y + 9}" stroke="url(#fio)" stroke-opacity=".5"/>')
     afin, x = [], 470.0
     for i, (nome, p) in enumerate(d["linguas"]):
@@ -273,8 +275,8 @@ def status(d):
     css_cursor = ("@keyframes selecao { " + " ".join(frames) +
                   f" 100% {{ transform: translate({alvos[0][0]}px, {alvos[0][1] - 6}px); }} }}")
     atualizado = d["agora"].strftime("%d/%m/%Y")
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" aria-label="Status do Maculado: nível VIII (semestre 8 de 12), {d['contribuicoes']} contribuições no último ano, {d['repos']} repositórios, {d['commits']} commits. Equipamento: Python, pandas, SQL, Power BI, Excel, Git, Docker, Scrum e Kanban.">
-<title>Status do Maculado</title>
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" aria-label="Resumo: Richard Carlo Missi, Ciência da Computação na UNIFESP (8º semestre), também cursa Ciência e Tecnologia. Foco em Análise de Dados e BI, procura estágio em Dados. Inglês B2. Ferramentas: Python, pandas, NumPy, SQL, SQLite, NoSQL, Power BI, Excel, Git, Docker, GitHub Actions, Scrum e Kanban. {projetos} projetos e {d['commits']} commits no GitHub.">
+<title>Resumo</title>
 <defs>{DEFS}
 <radialGradient id="fundo" cx=".3" cy=".1" r="1"><stop offset="0" stop-color="#1c1812"/><stop offset=".6" stop-color="#0d0c0a"/><stop offset="1" stop-color="#080706"/></radialGradient>
 <linearGradient id="sel" x1="0" x2="1"><stop offset="0" stop-color="{OURO}" stop-opacity="0"/><stop offset=".15" stop-color="{OURO}" stop-opacity=".16"/>
@@ -287,42 +289,42 @@ def status(d):
 {REDUZ}
 </style></defs>
 <rect width="{W}" height="{H}" rx="6" fill="url(#fundo)"/>
-<text x="40" y="40" fill="#d9c48a" font-size="13" letter-spacing="5" {SERIF}>STATUS</text>
+<text x="40" y="40" fill="#d9c48a" font-size="13" letter-spacing="5" {SERIF}>RESUMO</text>
 <line x1="40" x2="818" y1="52" y2="52" stroke="url(#fio)"/>
 <text x="818" y="40" text-anchor="end" fill="{APAGADO}" font-size="11" font-style="italic" {SERIF}>atualizado em {atualizado}</text>
 <g class="cursor" transform="translate({alvos[0][0]} {alvos[0][1] - 6})"><rect x="-4" y="-14" width="372" height="24" fill="url(#sel)"/>
 <rect class="pulsa" x="-1" y="-5.5" width="6" height="6" transform="rotate(45 2 -2.5)" fill="{OURO}"/></g>
 <text x="40" y="84" fill="{TEXTO}" font-size="25" {SERIF}>Richard Carlo Missi</text>
-<text x="40" y="104" fill="{OURO}" font-size="13.5" font-style="italic" {SERIF}>Analista de Dados &amp; BI</text>
-<text x="470" y="80" fill="#d9c48a" font-size="11" letter-spacing="4" {SERIF}>EQUIPAMENTO</text>
-<text x="470" y="248" fill="#d9c48a" font-size="11" letter-spacing="4" {SERIF}>AFINIDADE</text>
-<text x="818" y="248" text-anchor="end" fill="{APAGADO}" font-size="11" font-style="italic" {SERIF}>linguagens nos repositórios</text>
+<text x="40" y="104" fill="{OURO}" font-size="13.5" font-style="italic" {SERIF}>Análise de Dados &amp; Business Intelligence</text>
+<text x="470" y="80" fill="#d9c48a" font-size="11" letter-spacing="4" {SERIF}>FERRAMENTAS</text>
+<text x="470" y="248" fill="#d9c48a" font-size="11" letter-spacing="4" {SERIF}>LINGUAGENS</text>
+<text x="818" y="248" text-anchor="end" fill="{APAGADO}" font-size="11" font-style="italic" {SERIF}>usadas nos projetos do GitHub</text>
 {"".join(linhas)}
 {"".join(afin)}
-<text x="427" y="306" text-anchor="middle" fill="{AREIA}" font-size="12.5" {SERIF}>próxima jornada  <tspan fill="{OURO}">◆</tspan>  <tspan fill="{TEXTO}">estágio em Dados</tspan></text>
+<text x="427" y="306" text-anchor="middle" fill="{AREIA}" font-size="12.5" {SERIF}>no GitHub  <tspan fill="{OURO}">◆</tspan>  <tspan fill="{TEXTO}">{projetos} projetos · {d['commits']} commits · última atualização {ha_dias(d['dias'])}</tspan></text>
 </svg>
 '''
 
 
-# ================================================================== CHEFES
-def chefe(k, c, d):
-    titulo, repo, desc, techs = c
-    num = romano(k)
+# ================================================================ PROJETOS
+def projeto(k, c, d):
+    """Faixa no estilo da tela de chefe derrotado do jogo, mas com o nome do projeto em palavras simples."""
+    titulo, categoria, repo, desc, techs = c
     info = d["por_repo"].get(repo)
-    vivo = (f"{info['commits']} commit{'s' if info['commits'] != 1 else ''} · último sítio de graça {info['pushed'].strftime('%d/%m/%Y')}"
-            if info else "repositório não encontrado")
+    data = f"atualizado em {info['pushed'].strftime('%d/%m/%Y')}" if info else ""
     W, H = 854, 124
-    t = f'x="427" y="72" text-anchor="middle" font-size="31" {SERIF}'
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" aria-label="Grande inimigo abatido {num}: {titulo}, o projeto {repo}. {escape(desc)}. {vivo}">
-<title>Grande inimigo abatido: {titulo}</title>
+    fs = min(30, (560 / len(titulo) - 2) / .63)
+    t = f'x="427" y="72" text-anchor="middle" font-size="{fs:.1f}" letter-spacing="2" {SERIF}'
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" aria-label="Projeto {k}: {escape(titulo)} ({categoria}). {escape(desc)}. Ferramentas: {escape(techs)}. Repositório {repo}.">
+<title>Projeto {k}: {escape(titulo)}</title>
 <defs>{DEFS}
 <linearGradient id="faixaV" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity="0"/>
 <stop offset=".2" stop-color="#050404" stop-opacity=".9"/><stop offset=".8" stop-color="#050404" stop-opacity=".9"/><stop offset="1" stop-color="#000" stop-opacity="0"/></linearGradient>
-<linearGradient id="faixaH" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".14" stop-color="#fff"/>
-<stop offset=".86" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+<linearGradient id="faixaH" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".12" stop-color="#fff"/>
+<stop offset=".88" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
 <mask id="laterais"><rect width="{W}" height="{H}" fill="url(#faixaH)"/></mask>
 <radialGradient id="calor" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#6b4b14" stop-opacity=".45"/><stop offset="1" stop-color="#6b4b14" stop-opacity="0"/></radialGradient>
-<clipPath id="cT"><text {t} letter-spacing="2">{escape(titulo.upper())}</text></clipPath>
+<clipPath id="cT"><text {t}>{escape(titulo.upper())}</text></clipPath>
 <style>
 .aura {{ animation: aura 3.2s ease-in-out infinite alternate; }}
 .varre {{ animation: varre 7s {-k * 1.1:.1f}s ease-in-out infinite; }}
@@ -331,12 +333,12 @@ def chefe(k, c, d):
 {REDUZ}
 </style></defs>
 <g mask="url(#laterais)"><rect width="{W}" height="{H}" fill="url(#faixaV)"/><ellipse cx="427" cy="64" rx="330" ry="46" fill="url(#calor)"/></g>
-<text x="427" y="32" text-anchor="middle" font-size="10.5" letter-spacing="6" fill="#cdb77a" {SERIF}>GRANDE INIMIGO ABATIDO · {num}</text>
-<text class="aura" {t} letter-spacing="2" fill="{OURO}" filter="url(#aura)">{escape(titulo.upper())}</text>
-<text {t} letter-spacing="2" fill="url(#ouro)">{escape(titulo.upper())}</text>
+<text x="427" y="32" text-anchor="middle" font-size="10.5" letter-spacing="5" fill="#cdb77a" {SERIF}>PROJETO {romano(k)}  ·  {categoria.upper()}</text>
+<text class="aura" {t} fill="{OURO}" filter="url(#aura)">{escape(titulo.upper())}</text>
+<text {t} fill="url(#ouro)">{escape(titulo.upper())}</text>
 <g clip-path="url(#cT)"><rect class="varre" x="0" y="40" width="90" height="40" fill="url(#brilhoMove)"/></g>
 <text x="427" y="94" text-anchor="middle" font-size="13.5" font-style="italic" fill="#d6ccb0" {SERIF}>{escape(desc)}</text>
-<text x="427" y="113" text-anchor="middle" font-size="11.5" fill="{APAGADO}" {SERIF}><tspan fill="{AREIA}">{repo}</tspan>  ·  {escape(techs)}  ·  {vivo}</text>
+<text x="427" y="113" text-anchor="middle" font-size="11.5" fill="{APAGADO}" {SERIF}>{escape(techs)}  ·  <tspan fill="{AREIA}">{repo}</tspan>  ·  {data}</text>
 </svg>
 '''
 
@@ -418,8 +420,8 @@ def mapa(d):
         return (f'<path d="M{x} {y + sy * 20} V{y} H{x + sx * 20}" stroke="{OURO}" stroke-width="2" fill="none"/>'
                 f'<rect x="{x - 3.5}" y="{y - 3.5}" width="7" height="7" transform="rotate(45 {x} {y})" fill="{OURO}"/>')
 
-    itens = [("p", "dia coberto pela névoa"), ("o", "dia com código: a névoa some"),
-             ("g", "sítio de graça: dias mais fortes"), ("t", "trilha: a ordem da jornada")]
+    itens = [("p", "dia sem contribuição"), ("o", "dia com contribuição: a névoa some"),
+             ("g", "dias com mais contribuições"), ("t", "ordem dos dias")]
     larg = [20 + len(t) * 6.1 for _, t in itens]
     x = (W - sum(larg) - 22 * (len(itens) - 1)) / 2
     legenda = []
@@ -432,12 +434,11 @@ def mapa(d):
         x += w + 22
     if cron:
         n = len(ativos)
-        status_txt = (f"{n} dia{'s' if n != 1 else ''} explorado{'s' if n != 1 else ''} no último ano · "
-                      f"último sítio de graça {cron[-1][0].strftime('%d/%m')}")
+        status_txt = f"última contribuição em {cron[-1][0].strftime('%d/%m/%Y')}"
     else:
-        status_txt = "nenhum dia explorado ainda · a jornada vai começar"
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" aria-label="Mapa do último ano coberto de névoa: {len(ativos)} de {len(dias)} dias com contribuições revelam o terreno">
-<title>Mapa das Terras Intermédias</title>
+        status_txt = "calendário de contribuições"
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" aria-label="Calendário de contribuições do último ano desenhado como um mapa com névoa: cada dia com contribuição revela o terreno">
+<title>Atividade no GitHub no último ano</title>
 <defs>{DEFS}
 <radialGradient id="furo"><stop offset="0" stop-color="#000"/><stop offset=".45" stop-color="#000" stop-opacity=".95"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
 <radialGradient id="luzDia"><stop offset="0" stop-color="{OURO}" stop-opacity=".55"/><stop offset="1" stop-color="{OURO}" stop-opacity="0"/></radialGradient>
@@ -459,7 +460,7 @@ def mapa(d):
 {REDUZ}
 </style></defs>
 <rect width="{W}" height="{H}" rx="6" fill="#0b0a08"/>
-<text x="{X0}" y="36" fill="#d9c48a" font-size="13" letter-spacing="5" {SERIF}>MAPA DAS TERRAS INTERMÉDIAS</text>
+<text x="{X0}" y="36" fill="#d9c48a" font-size="13" letter-spacing="5" {SERIF}>ATIVIDADE NO GITHUB · ÚLTIMO ANO</text>
 <text x="{X1}" y="36" text-anchor="end" fill="{AREIA}" font-size="12" font-style="italic" {SERIF}>{status_txt}</text>
 <g clip-path="url(#area)">
 <image href="{embutir('mapa.jpg')}" x="{X0}" y="{Y0}" width="{X1 - X0}" height="{Y1 - Y0}" preserveAspectRatio="none"/>
@@ -485,7 +486,7 @@ def mapa(d):
 # ================================================================ MENSAGEM
 def mensagem():
     W, H = 560, 110
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" aria-label="Mensagem no chão: oportunidade adiante. Clique para falar comigo no LinkedIn.">
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" aria-label="Contato: fale comigo no LinkedIn (linkedin.com/in/richard-carlo-missi)">
 <title>Mensagem: oportunidade adiante</title>
 <defs>
 <filter id="brasa" x="-20%" y="-60%" width="140%" height="220%"><feGaussianBlur stdDeviation="3.2"/></filter>
@@ -500,7 +501,7 @@ def mensagem():
 <text class="aura" x="0" y="0" text-anchor="middle" font-size="32" font-style="italic" fill="#ff9a3c" filter="url(#brasa)" {SERIF}>Oportunidade adiante</text>
 <text x="0" y="0" text-anchor="middle" font-size="32" font-style="italic" fill="url(#laranja)" {SERIF}>Oportunidade adiante</text>
 </g>
-<text x="280" y="90" text-anchor="middle" font-size="12" fill="#cbb89a" {SERIF}>ler a mensagem  ·  linkedin.com/in/richard-carlo-missi</text>
+<text x="280" y="90" text-anchor="middle" font-size="12" fill="#cbb89a" {SERIF}>fale comigo no LinkedIn  ·  linkedin.com/in/richard-carlo-missi</text>
 </svg>
 '''
 
@@ -510,9 +511,9 @@ def main():
     os.makedirs(pasta, exist_ok=True)
     d = resumir(buscar_dados(), datetime.now(BRT))
     salvar(pasta, "capa.svg", capa())
-    salvar(pasta, "status.svg", status(d))
-    for k, c in enumerate(CHEFES, 1):
-        salvar(pasta, f"chefe{k}.svg", chefe(k, c, d))
+    salvar(pasta, "resumo.svg", resumo(d))
+    for k, c in enumerate(PROJETOS, 1):
+        salvar(pasta, f"projeto{k}.svg", projeto(k, c, d))
     salvar(pasta, "mapa.svg", mapa(d))
     salvar(pasta, "mensagem.svg", mensagem())
     print(f"ok: {d['contribuicoes']} contribuições, {d['repos']} repositórios, {d['commits']} commits, "

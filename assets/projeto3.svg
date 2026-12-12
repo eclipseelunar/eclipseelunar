@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="854" height="124" viewBox="0 0 854 124" role="img" aria-label="Projeto 3: Diploma, renda e desemprego (análise de dados · Python). quanto o diploma aumenta a renda em cada estado e o desemprego desde 2012, com dados do IBGE. Ferramentas: Python · pandas · matplotlib · API do IBGE. Repositório brazil-labor-market.">
+<title>Projeto 3: Diploma, renda e desemprego</title>
+<defs><linearGradient id="ouro" x1="0" x2="0" y1="0" y2="1">
+<stop offset="0" stop-color="#fff3cc"/><stop offset=".5" stop-color="#e3c378"/><stop offset="1" stop-color="#b08b3c"/></linearGradient>
+<linearGradient id="brilhoMove" x1="0" x2="1">
+<stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".6"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+<linearGradient id="fio" x1="0" x2="1"><stop offset="0" stop-color="#a8842c" stop-opacity="0"/>
+<stop offset=".5" stop-color="#a8842c" stop-opacity=".85"/><stop offset="1" stop-color="#a8842c" stop-opacity="0"/></linearGradient>
+<filter id="aura" x="-20%" y="-80%" width="140%" height="260%"><feGaussianBlur stdDeviation="5"/></filter>
+<linearGradient id="faixaV" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity="0"/>
+<stop offset=".2" stop-color="#050404" stop-opacity=".9"/><stop offset=".8" stop-color="#050404" stop-opacity=".9"/><stop offset="1" stop-color="#000" stop-opacity="0"/></linearGradient>
+<linearGradient id="faixaH" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".12" stop-color="#fff"/>
+<stop offset=".88" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+<mask id="laterais"><rect width="854" height="124" fill="url(#faixaH)"/></mask>
+<radialGradient id="calor" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#6b4b14" stop-opacity=".45"/><stop offset="1" stop-color="#6b4b14" stop-opacity="0"/></radialGradient>
+<clipPath id="cT"><text x="427" y="72" text-anchor="middle" font-size="29.7" letter-spacing="2" font-family="'Palatino Linotype', Palatino, 'Book Antiqua', 'URW Palladio L', P052, Georgia, serif">DIPLOMA, RENDA E DESEMPREGO</text></clipPath>
+<style>
+.aura { animation: aura 3.2s ease-in-out infinite alternate; }
+.varre { animation: varre 7s -3.3s ease-in-out infinite; }
+@keyframes aura { from { opacity: .25; } to { opacity: .75; } }
+@keyframes varre { 0% { transform: translateX(-200px); } 50%, 100% { transform: translateX(900px); } }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+</style></defs>
+<g mask="url(#laterais)"><rect width="854" height="124" fill="url(#faixaV)"/><ellipse cx="427" cy="64" rx="330" ry="46" fill="url(#calor)"/></g>
+<text x="427" y="32" text-anchor="middle" font-size="10.5" letter-spacing="5" fill="#cdb77a" font-family="'Palatino Linotype', Palatino, 'Book Antiqua', 'URW Palladio L', P052, Georgia, serif">PROJETO III  ·  ANÁLISE DE DADOS · PYTHON</text>
+<text class="aura" x="427" y="72" text-anchor="middle" font-size="29.7" letter-spacing="2" font-family="'Palatino Linotype', Palatino, 'Book Antiqua', 'URW Palladio L', P052, Georgia, serif" fill="#e3c378" filter="url(#aura)">DIPLOMA, RENDA E DESEMPREGO</text>
+<text x="427" y="72" text-anchor="middle" font-size="29.7" letter-spacing="2" font-family="'Palatino Linotype', Palatino, 'Book Antiqua', 'URW Palladio L', P052, Georgia, serif" fill="url(#ouro)">DIPLOMA, RENDA E DESEMPREGO</text>
+<g clip-path="url(#cT)"><rect class="varre" x="0" y="40" width="90" height="40" fill="url(#brilhoMove)"/></g>
+<text x="427" y="94" text-anchor="middle" font-size="13.5" font-style="italic" fill="#d6ccb0" font-family="'Palatino Linotype', Palatino, 'Book Antiqua', 'URW Palladio L', P052, Georgia, serif">quanto o diploma aumenta a renda em cada estado e o desemprego desde 2012, com dados do IBGE</text>
+<text x="427" y="113" text-anchor="middle" font-size="11.5" fill="#8a7f66" font-family="'Palatino Linotype', Palatino, 'Book Antiqua', 'URW Palladio L', P052, Georgia, serif">Python · pandas · matplotlib · API do IBGE  ·  <tspan fill="#b9ad8f">brazil-labor-market</tspan>  ·  atualizado em 11/12/2026</text>
+</svg>

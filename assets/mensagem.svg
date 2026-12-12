@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="560" height="110" viewBox="0 0 560 110" role="img" aria-label="Mensagem no chão: oportunidade adiante. Clique para falar comigo no LinkedIn.">
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="110" viewBox="0 0 560 110" role="img" aria-label="Contato: fale comigo no LinkedIn (linkedin.com/in/richard-carlo-missi)">
 <title>Mensagem: oportunidade adiante</title>
 <defs>
 <filter id="brasa" x="-20%" y="-60%" width="140%" height="220%"><feGaussianBlur stdDeviation="3.2"/></filter>
@@ -13,5 +13,5 @@
 <text class="aura" x="0" y="0" text-anchor="middle" font-size="32" font-style="italic" fill="#ff9a3c" filter="url(#brasa)" font-family="'Palatino Linotype', Palatino, 'Book Antiqua', 'URW Palladio L', P052, Georgia, serif">Oportunidade adiante</text>
 <text x="0" y="0" text-anchor="middle" font-size="32" font-style="italic" fill="url(#laranja)" font-family="'Palatino Linotype', Palatino, 'Book Antiqua', 'URW Palladio L', P052, Georgia, serif">Oportunidade adiante</text>
 </g>
-<text x="280" y="90" text-anchor="middle" font-size="12" fill="#cbb89a" font-family="'Palatino Linotype', Palatino, 'Book Antiqua', 'URW Palladio L', P052, Georgia, serif">ler a mensagem  ·  linkedin.com/in/richard-carlo-missi</text>
+<text x="280" y="90" text-anchor="middle" font-size="12" fill="#cbb89a" font-family="'Palatino Linotype', Palatino, 'Book Antiqua', 'URW Palladio L', P052, Georgia, serif">fale comigo no LinkedIn  ·  linkedin.com/in/richard-carlo-missi</text>
 </svg>
