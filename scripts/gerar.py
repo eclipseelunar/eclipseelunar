@@ -71,7 +71,8 @@ def romano(n):
 
 # ------------------------------------------------------------------ dados
 CONSULTA = """query($login: String!) { user(login: $login) {
-  contributionsCollection { contributionCalendar { totalContributions } }
+  contributionsCollection { contributionCalendar { totalContributions
+    weeks { contributionDays { date contributionCount weekday } } } }
   repositories(first: 50, ownerAffiliations: OWNER, privacy: PUBLIC, isFork: false,
                orderBy: {field: PUSHED_AT, direction: DESC}) {
     totalCount
@@ -110,6 +111,9 @@ def resumir(u, agora):
     resto = 1 - sum(p for _, p in top)
     if resto > 0.005:
         top.append(("Outras", resto))
+    cal = u["contributionsCollection"]["contributionCalendar"]
+    calendario = [[(datetime.fromisoformat(dd["date"]).date(), dd["contributionCount"], dd["weekday"])
+                   for dd in w["contributionDays"]] for w in cal["weeks"]]
     ultimo = repos[0] if repos else None
     dias = (agora.date() - por_repo[ultimo["name"]]["pushed"].date()).days if ultimo else 0
     return {
@@ -120,6 +124,7 @@ def resumir(u, agora):
         "ultimo_repo": ultimo["name"] if ultimo else "—",
         "dias": dias,
         "agora": agora,
+        "calendario": [s for s in calendario if s],
     }
 
 
@@ -531,6 +536,216 @@ text {{ font-variant-numeric: lining-nums; }}
 '''
 
 
+# ==================================================================== MAPA
+MESES = ["JAN", "FEV", "MAR", "ABR", "MAI", "JUN", "JUL", "AGO", "SET", "OUT", "NOV", "DEZ"]
+
+
+def linha(pts, fechar=False):
+    return "M" + " L".join(f"{x:.1f} {y:.1f}" for x, y in pts) + ("Z" if fechar else "")
+
+
+def suave(pts):
+    """Curva que passa por todos os pontos (Catmull-Rom convertida em Bézier cúbica)."""
+    d = f"M{pts[0][0]:.1f} {pts[0][1]:.1f}"
+    for i in range(len(pts) - 1):
+        p0, p1, p2 = pts[max(i - 1, 0)], pts[i], pts[i + 1]
+        p3 = pts[min(i + 2, len(pts) - 1)]
+        c1 = (p1[0] + (p2[0] - p0[0]) / 6, p1[1] + (p2[1] - p0[1]) / 6)
+        c2 = (p2[0] - (p3[0] - p1[0]) / 6, p2[1] - (p3[1] - p1[1]) / 6)
+        d += f" C{c1[0]:.1f} {c1[1]:.1f} {c2[0]:.1f} {c2[1]:.1f} {p2[0]:.1f} {p2[1]:.1f}"
+    return d
+
+
+def terreno(X0, Y0, X1, Y1):
+    """Relevo do mapa: curvas de nível, rio, montanhas, bosques, ruínas e a árvore ao longe.
+    A semente é fixa, então o terreno é sempre o mesmo: o que muda todo dia é a névoa."""
+    rnd = random.Random(7)
+    out = []
+    for _ in range(13):
+        cx, cy = rnd.uniform(X0 + 60, X1 - 60), rnd.uniform(Y0 + 40, Y1 - 30)
+        base, f1, f2 = rnd.uniform(16, 34), rnd.uniform(0, 6.3), rnd.uniform(0, 6.3)
+        for k in range(3):
+            r0 = base * (1 - k * .3)
+            pts = []
+            for i in range(40):
+                a = i / 40 * 2 * math.pi
+                r = r0 * (1 + .22 * math.sin(3 * a + f1) + .1 * math.sin(5 * a + f2))
+                pts.append((cx + 1.7 * r * math.cos(a), cy + .8 * r * math.sin(a)))
+            out.append(f'<path d="{linha(pts, True)}" fill="none" stroke="{OURO2}" stroke-opacity="{.34 - k * .08:.2f}" stroke-width=".8"/>')
+    rio = [(x, 196 + 24 * math.sin(x / 80 + 1.3) + 8 * math.sin(x / 27)) for x in range(X0 - 8, X1 + 16, 8)]
+    out.append(f'<path d="{linha(rio)}" fill="none" stroke="#45585a" stroke-width="3.2" stroke-opacity=".75"/>'
+               f'<path d="{linha(rio)}" fill="none" stroke="#8aa3a1" stroke-width=".8" stroke-opacity=".55"/>')
+    for _ in range(9):
+        mx, my = rnd.uniform(X0 + 40, X1 - 40), rnd.uniform(Y0 + 45, 165)
+        for _ in range(rnd.randint(4, 7)):
+            x, y, h = mx + rnd.uniform(-34, 34), my + rnd.uniform(-10, 10), rnd.uniform(7, 12)
+            out.append(f'<path d="M{x - h * .75:.1f} {y:.1f} L{x:.1f} {y - h:.1f} L{x + h * .75:.1f} {y:.1f}" fill="#16140f" '
+                       f'stroke="{AREIA}" stroke-opacity=".55" stroke-width=".9" stroke-linejoin="round"/>'
+                       f'<path d="M{x:.1f} {y - h:.1f} L{x + 1.8:.1f} {y:.1f}" stroke="{AREIA}" stroke-opacity=".28" stroke-width=".8"/>')
+    for _ in range(14):
+        bx, by = rnd.uniform(X0 + 30, X1 - 30), rnd.uniform(Y0 + 30, Y1 - 20)
+        for _ in range(rnd.randint(6, 11)):
+            out.append(f'<circle cx="{bx + rnd.uniform(-18, 18):.1f}" cy="{by + rnd.uniform(-7, 7):.1f}" '
+                       f'r="{rnd.uniform(1.6, 2.8):.1f}" fill="#3e4832" fill-opacity=".9"/>')
+    ruinas_ = sorted((rnd.uniform(X0 + 40, X1 - 40), rnd.uniform(Y0 + 30, Y1 - 25)) for _ in range(9))
+    out.append(f'<path d="{suave(ruinas_)}" fill="none" stroke="{AREIA}" stroke-opacity=".32" stroke-width=".9" stroke-dasharray="3 3"/>')
+    for x, y in ruinas_:
+        out.append(f'<path d="M{x - 5:.1f} {y + 3:.1f} V{y - 4:.1f} M{x:.1f} {y + 3:.1f} V{y - 7:.1f} M{x + 5:.1f} {y + 3:.1f} V{y - 2:.1f} '
+                   f'M{x - 7:.1f} {y + 3:.1f} H{x + 7:.1f}" stroke="{AREIA}" stroke-opacity=".6" stroke-width="1.2"/>')
+    tx, ty = (X0 + X1) / 2, Y0 + 66
+    galhos = "".join(
+        f'<path d="M{tx:.1f} {ty:.1f} Q{tx + 6 * math.cos(math.radians(a)):.1f} {ty - 10:.1f} '
+        f'{tx + 16 * math.cos(math.radians(a)):.1f} {ty - 8 + 12 * math.sin(math.radians(a)):.1f}" stroke="{OURO}" stroke-opacity=".75" fill="none"/>'
+        for a in range(200, 345, 20))
+    out.append(f'{galhos}<path d="M{tx - 1.6:.1f} {ty + 14:.1f} L{tx - .8:.1f} {ty:.1f} H{tx + .8:.1f} L{tx + 1.6:.1f} {ty + 14:.1f}Z" fill="{OURO}" fill-opacity=".75"/>')
+    return "".join(out)
+
+
+def chama(x, y, escala=1.0):
+    e = escala
+    return (f'<path d="M{x:.1f} {y:.1f} C{x - 4 * e:.1f} {y - 5 * e:.1f} {x - 3 * e:.1f} {y - 12 * e:.1f} {x:.1f} {y - 18 * e:.1f} '
+            f'C{x + 3 * e:.1f} {y - 12 * e:.1f} {x + 4 * e:.1f} {y - 5 * e:.1f} {x:.1f} {y:.1f}Z" fill="{OURO}"/>'
+            f'<path d="M{x:.1f} {y:.1f} C{x - 2 * e:.1f} {y - 3 * e:.1f} {x - 1.5 * e:.1f} {y - 7 * e:.1f} {x:.1f} {y - 11 * e:.1f} '
+            f'C{x + 1.5 * e:.1f} {y - 7 * e:.1f} {x + 2 * e:.1f} {y - 3 * e:.1f} {x:.1f} {y:.1f}Z" fill="{OURO_CLARO}"/>')
+
+
+def mapa(d):
+    """O calendário de contribuições como um mapa coberto de névoa.
+    Cada ponto é um dia do último ano; um dia com código dissipa a névoa em volta dele,
+    os dias mais fortes viram sítios de graça e uma trilha dourada liga a jornada em ordem."""
+    W, H = 854, 318
+    X0, Y0, X1, Y1 = 28, 52, 826, 266
+    semanas = d["calendario"]
+    gx0, gx1, gy0, py = 48, 806, 92, 25.5
+    px = (gx1 - gx0) / max(len(semanas) - 1, 1)
+
+    def xy(wi, wd):
+        return gx0 + wi * px, gy0 + wd * py
+
+    dias = [(data, c, wi, wd) for wi, sem in enumerate(semanas) for data, c, wd in sem]
+    ativos = [t for t in dias if t[1] > 0]
+    maximo = max((t[1] for t in ativos), default=1)
+
+    furos, pontos, luzes = [], [], []
+    for data, c, wi, wd in dias:
+        x, y = xy(wi, wd)
+        if c == 0:
+            pontos.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="1.2" fill="{AREIA}" fill-opacity=".3"/>')
+            continue
+        k = math.sqrt(c / maximo)
+        furos.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{38 + 18 * k:.0f}" fill="url(#furo)"/>')
+        luzes.append(f'<circle class="pulsa" cx="{x:.1f}" cy="{y:.1f}" r="{15 + 9 * k:.1f}" fill="url(#luzDia)" '
+                     f'style="animation-delay:{-(wi * .37 + wd * .21) % 3:.2f}s"/>'
+                     f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{2.2 + 2.4 * k:.1f}" fill="url(#ouro)" stroke="#3e300c" stroke-width=".6"/>')
+
+    gracas = sorted(ativos, key=lambda t: (t[1], t[0]), reverse=True)[:3]
+    fogos = "".join(f'<g class="chama" style="animation-delay:{-i * .13:.2f}s">{chama(*xy(wi, wd - .18))}</g>'
+                    for i, (_, _, wi, wd) in enumerate(gracas))
+
+    trilha = ""
+    cron = sorted(ativos)
+    if len(cron) >= 2:
+        pts = [xy(wi, wd) for _, _, wi, wd in cron]
+        caminho = suave(pts)
+        comp = sum(math.dist(pts[i], pts[i + 1]) for i in range(len(pts) - 1)) * 1.15 + 20
+        trilha = (f'<path d="{caminho}" fill="none" stroke="{OURO}" stroke-opacity=".8" stroke-width="1.5" stroke-dasharray="1 5" stroke-linecap="round"/>'
+                  f'<path class="luz" d="{caminho}" fill="none" stroke="{OURO_CLARO}" stroke-width="2.6" stroke-linecap="round" '
+                  f'stroke-dasharray="16 {comp + 60:.0f}"/>')
+    css_luz = f"@keyframes viaja {{ from {{ stroke-dashoffset: 16; }} to {{ stroke-dashoffset: -{comp if trilha else 0:.0f}; }} }}"
+
+    anel = ""
+    if cron:
+        ux, uy = xy(cron[-1][2], cron[-1][3])
+        anel = f'<circle class="anel" cx="{ux:.1f}" cy="{uy:.1f}" r="16" fill="none" stroke="{OURO_CLARO}" stroke-width="1.5"/>'
+
+    inicios, mes_ant = [], None
+    for wi, sem in enumerate(semanas):
+        if sem[0][0].month != mes_ant:
+            mes_ant = sem[0][0].month
+            inicios.append((wi, mes_ant))
+    if len(inicios) > 1 and inicios[1][0] - inicios[0][0] < 3:   # mês cortado no começo: sem espaço para o nome
+        inicios = inicios[1:]
+    rotulos = [f'<text x="{xy(wi, 0)[0] - 2:.1f}" y="76" fill="{AREIA}" font-size="10" letter-spacing="2" {SERIF}>{MESES[m - 1]}</text>'
+               for wi, m in inicios]
+
+    rnd = random.Random(3)
+    nuvens = "".join(
+        f'<ellipse class="neb" cx="{rnd.uniform(X0, X1):.0f}" cy="{rnd.uniform(Y0, Y1):.0f}" rx="{rnd.uniform(60, 130):.0f}" '
+        f'ry="{rnd.uniform(16, 36):.0f}" fill="url(#nuvem)" style="animation-duration:{rnd.uniform(9, 18):.1f}s; '
+        f'animation-delay:{-rnd.uniform(0, 18):.1f}s"/>' for _ in range(36))
+
+    def canto(x, y, sx, sy):
+        return (f'<path d="M{x} {y + sy * 20} V{y} H{x + sx * 20}" stroke="{OURO}" stroke-width="2" fill="none"/>'
+                f'<rect x="{x - 3.5}" y="{y - 3.5}" width="7" height="7" transform="rotate(45 {x} {y})" fill="{OURO}"/>')
+
+    itens = [("p", "dia coberto pela névoa"), ("o", "dia com código: a névoa some"),
+             ("g", "sítio de graça: os dias mais fortes"), ("t", "trilha da graça: a ordem da jornada")]
+    larg = [20 + len(t) * 5.6 for _, t in itens]
+    x = (W - sum(larg) - 22 * (len(itens) - 1)) / 2
+    legenda = []
+    for (tipo, txt), w in zip(itens, larg):
+        ic = {"p": f'<circle cx="{x + 6:.1f}" cy="292" r="1.6" fill="{AREIA}" fill-opacity=".5"/>',
+              "o": f'<circle cx="{x + 6:.1f}" cy="292" r="4" fill="url(#ouro)"/>',
+              "g": chama(x + 6, 298, .62),
+              "t": f'<line x1="{x}" x2="{x + 14:.1f}" y1="292" y2="292" stroke="{OURO}" stroke-width="1.5" stroke-dasharray="1 4" stroke-linecap="round"/>'}[tipo]
+        legenda.append(f'{ic}<text x="{x + 20:.1f}" y="296" fill="{AREIA}" font-size="10.5" {SANS}>{txt}</text>')
+        x += w + 22
+
+    total = len(dias)
+    if cron:
+        status = (f"{len(ativos)} dia{'s' if len(ativos) != 1 else ''} explorado{'s' if len(ativos) != 1 else ''} no último ano · "
+                  f"último sítio de graça {cron[-1][0].strftime('%d/%m')}")
+    else:
+        status = "nenhum dia explorado ainda · a jornada vai começar"
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" aria-label="Mapa do último ano: {len(ativos)} de {total} dias com contribuições revelam o mapa coberto de névoa">
+<title>Mapa das Terras Intermédias</title>
+<defs>{DEFS_OURO}
+<filter id="papel" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" seed="4"/>
+<feColorMatrix values="0 0 0 0 .62  0 0 0 0 .53  0 0 0 0 .34  .55 0 0 0 -.18"/></filter>
+<radialGradient id="furo"><stop offset="0" stop-color="#000"/><stop offset=".5" stop-color="#000" stop-opacity=".95"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+<radialGradient id="nuvem"><stop offset="0" stop-color="#5b5950" stop-opacity=".5"/><stop offset="1" stop-color="#5b5950" stop-opacity="0"/></radialGradient>
+<radialGradient id="luzDia"><stop offset="0" stop-color="{OURO}" stop-opacity=".55"/><stop offset="1" stop-color="{OURO}" stop-opacity="0"/></radialGradient>
+<radialGradient id="vinheta" cx=".5" cy=".5" r=".75"><stop offset=".6" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".55"/></radialGradient>
+<clipPath id="area"><rect x="{X0}" y="{Y0}" width="{X1 - X0}" height="{Y1 - Y0}" rx="4"/></clipPath>
+<mask id="revela" maskUnits="userSpaceOnUse" x="0" y="0" width="{W}" height="{H}"><rect x="{X0}" y="{Y0}" width="{X1 - X0}" height="{Y1 - Y0}" fill="#fff"/>{"".join(furos)}</mask>
+<style>
+.neb {{ animation: deriva 12s ease-in-out infinite alternate; }}
+.pulsa {{ animation: pulsa 3s ease-in-out infinite alternate; }}
+.chama {{ transform-box: fill-box; transform-origin: bottom; animation: fogo .45s ease-in-out infinite alternate; }}
+.luz {{ animation: viaja 7s linear infinite; }}
+.anel {{ transform-box: fill-box; transform-origin: center; animation: anel 2.8s ease-out infinite; }}
+@keyframes deriva {{ from {{ transform: translate(-34px, 2px); }} to {{ transform: translate(34px, -3px); }} }}
+@keyframes pulsa {{ from {{ opacity: .45; }} to {{ opacity: 1; }} }}
+@keyframes fogo {{ from {{ transform: scale(1, 1); }} to {{ transform: scale(.86, 1.12); }} }}
+@keyframes anel {{ 0% {{ transform: scale(.2); opacity: 1; }} 100% {{ transform: scale(1.6); opacity: 0; }} }}
+{css_luz}
+text {{ font-variant-numeric: lining-nums; }}
+{REDUZ}
+</style></defs>
+<rect x="1" y="1" width="{W - 2}" height="{H - 2}" rx="14" fill="#100e0b" stroke="{OURO2}" stroke-opacity=".6"/>
+<text x="{X0}" y="36" fill="{OURO}" font-size="14" letter-spacing="4" {SERIF}>MAPA DAS TERRAS INTERMÉDIAS</text>
+<text x="{X1}" y="36" text-anchor="end" fill="{AREIA}" font-size="11.5" {SANS}>{status}</text>
+<g clip-path="url(#area)">
+<rect x="{X0}" y="{Y0}" width="{X1 - X0}" height="{Y1 - Y0}" fill="#1d1a13"/>
+<rect x="{X0}" y="{Y0}" width="{X1 - X0}" height="{Y1 - Y0}" filter="url(#papel)"/>
+{terreno(X0, Y0, X1, Y1)}
+<g mask="url(#revela)"><rect x="{X0}" y="{Y0}" width="{X1 - X0}" height="{Y1 - Y0}" fill="#211f1b" fill-opacity=".8"/>{nuvens}</g>
+{"".join(pontos)}
+{trilha}
+{"".join(luzes)}
+{fogos}
+{anel}
+<rect x="{X0}" y="{Y0}" width="{X1 - X0}" height="{Y1 - Y0}" fill="url(#vinheta)"/>
+{"".join(rotulos)}
+</g>
+<rect x="{X0}" y="{Y0}" width="{X1 - X0}" height="{Y1 - Y0}" rx="4" fill="none" stroke="{OURO2}" stroke-width="1.5"/>
+<rect x="{X0 - 5}" y="{Y0 - 5}" width="{X1 - X0 + 10}" height="{Y1 - Y0 + 10}" rx="6" fill="none" stroke="{OURO2}" stroke-opacity=".35"/>
+{canto(X0 - 5, Y0 - 5, 1, 1)}{canto(X1 + 5, Y0 - 5, -1, 1)}{canto(X0 - 5, Y1 + 5, 1, -1)}{canto(X1 + 5, Y1 + 5, -1, -1)}
+{"".join(legenda)}
+</svg>
+'''
+
+
 # ============================================================== MENSAGEM
 def mensagem():
     W, H = 520, 84
@@ -569,6 +784,7 @@ def main():
     for k, c in enumerate(CHEFES, 1):
         salvar(pasta, f"chefe{k}.svg", chefe(k, c, d))
     salvar(pasta, "runas.svg", runas())
+    salvar(pasta, "mapa.svg", mapa(d))
     salvar(pasta, "mensagem.svg", mensagem())
     print(f"ok: {d['contribuicoes']} contribuições, {d['repos']} repositórios, "
           f"linguagens {[(n, round(p * 100)) for n, p in d['linguas']]}, último sítio {d['ultimo_repo']} ({ha_dias(d['dias'])})")

@@ -15,11 +15,11 @@
 
 <sub>Clique num chefe para abrir o repositório. Os três primeiros são de análise de dados: SQL de finanças, inflação com dados do Banco Central e mercado de trabalho com dados do IBGE.</sub>
 
-## ✦ A serpente dourada devora as runas
+## ✦ Mapa das Terras Intermédias
 
-<sub>Cada quadrado é um dia de contribuições no último ano. A serpente percorre o calendário e come as runas.</sub>
+<sub>Meu calendário de contribuições virou um mapa coberto de névoa. Cada ponto é um dia do último ano: num dia em que eu programo, a névoa some e o terreno aparece. Os dias mais fortes viram sítios de graça, e a trilha dourada liga a jornada em ordem. O mapa é redesenhado todo dia e vai se revelando conforme eu programo.</sub>
 
-<img src="assets/serpente.svg" width="100%" alt="Animação: a serpente dourada percorre o calendário de contribuições do GitHub" />
+<img src="assets/mapa.svg" width="100%" alt="Mapa do último ano coberto de névoa: os dias com contribuições revelam o terreno, os dias mais fortes viram sítios de graça e uma trilha dourada liga os dias em ordem" />
 
 ## ✦ Runas maiores
 
