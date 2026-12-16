@@ -27,5 +27,5 @@
 <text x="427" y="72" text-anchor="middle" font-size="23.8" letter-spacing="2" font-family="'Palatino Linotype', Palatino, 'Book Antiqua', 'URW Palladio L', P052, Georgia, serif" fill="url(#ouro)">INFLAÇÃO, JUROS E DÓLAR NO BRASIL</text>
 <g clip-path="url(#cT)"><rect class="varre" x="0" y="40" width="90" height="40" fill="url(#brilhoMove)"/></g>
 <text x="427" y="94" text-anchor="middle" font-size="13.5" font-style="italic" fill="#d6ccb0" font-family="'Palatino Linotype', Palatino, 'Book Antiqua', 'URW Palladio L', P052, Georgia, serif">inflação contra a meta e juro real desde 2000, com dados do Banco Central atualizados todo mês</text>
-<text x="427" y="113" text-anchor="middle" font-size="11.5" fill="#8a7f66" font-family="'Palatino Linotype', Palatino, 'Book Antiqua', 'URW Palladio L', P052, Georgia, serif">Python · pandas · matplotlib · API do Banco Central  ·  <tspan fill="#b9ad8f">brazil-inflation-analysis</tspan>  ·  atualizado em 11/12/2026</text>
+<text x="427" y="113" text-anchor="middle" font-size="11.5" fill="#8a7f66" font-family="'Palatino Linotype', Palatino, 'Book Antiqua', 'URW Palladio L', P052, Georgia, serif">Python · pandas · matplotlib · API do Banco Central  ·  <tspan fill="#b9ad8f">brazil-inflation-analysis</tspan>  ·  atualizado em 16/12/2026</text>
 </svg>
