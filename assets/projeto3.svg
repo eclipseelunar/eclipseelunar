@@ -27,5 +27,5 @@
 <text x="427" y="72" text-anchor="middle" font-size="29.7" letter-spacing="2" font-family="'Palatino Linotype', Palatino, 'Book Antiqua', 'URW Palladio L', P052, Georgia, serif" fill="url(#ouro)">DIPLOMA, RENDA E DESEMPREGO</text>
 <g clip-path="url(#cT)"><rect class="varre" x="0" y="40" width="90" height="40" fill="url(#brilhoMove)"/></g>
 <text x="427" y="94" text-anchor="middle" font-size="13.5" font-style="italic" fill="#d6ccb0" font-family="'Palatino Linotype', Palatino, 'Book Antiqua', 'URW Palladio L', P052, Georgia, serif">quanto o diploma aumenta a renda em cada estado e o desemprego desde 2012, com dados do IBGE</text>
-<text x="427" y="113" text-anchor="middle" font-size="11.5" fill="#8a7f66" font-family="'Palatino Linotype', Palatino, 'Book Antiqua', 'URW Palladio L', P052, Georgia, serif">Python · pandas · matplotlib · API do IBGE  ·  <tspan fill="#b9ad8f">brazil-labor-market</tspan>  ·  atualizado em 11/12/2026</text>
+<text x="427" y="113" text-anchor="middle" font-size="11.5" fill="#8a7f66" font-family="'Palatino Linotype', Palatino, 'Book Antiqua', 'URW Palladio L', P052, Georgia, serif">Python · pandas · matplotlib · API do IBGE  ·  <tspan fill="#b9ad8f">brazil-labor-market</tspan>  ·  atualizado em 20/12/2026</text>
 </svg>
